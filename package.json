@@ -1,0 +1,65 @@
+{
+  "name": "@anidzen/momo-nuxt",
+  "version": "0.8.0",
+  "description": "Nuxt module of Momo UI: preset tokens in the server HTML, auto-imported components, colour scheme from a cookie",
+  "license": "AGPL-3.0-or-later",
+  "author": "Vahe Sargsyan <w33bvGL>",
+  "homepage": "https://github.com/momo-framework/ui-nuxt",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/momo-framework/ui-nuxt.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@11.17.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/module.mjs",
+  "bin": {
+    "momo-ui-skills": "./bin/momo-ui-skills.mjs"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "scripts": {
+    "build": "nuxt-module-build prepare && nuxt-module-build build",
+    "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare test/fixtures/basic",
+    "lint": "eslint .",
+    "typecheck": "pnpm run dev:prepare && vue-tsc --noEmit",
+    "test": "pnpm run dev:prepare && vitest run",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@anidzen/momo-themes": "^0.3.2",
+    "@anidzen/momo-ui": "^0.16.0",
+    "@nuxt/kit": "^4.6.4",
+    "@nuxtjs/color-mode": "^4.1.0",
+    "@nuxtjs/i18n": "10.6.0"
+  },
+  "publishConfig": {
+    "registry": "https://reg.anidzen.com/repository/npm/"
+  },
+  "devDependencies": {
+    "@nuxt/module-builder": "^1.0.3",
+    "@nuxt/schema": "^4.6.4",
+    "@nuxt/test-utils": "^4.3.4",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/node": "^22.20.5",
+    "eslint": "^10.14.0",
+    "nuxt": "^4.6.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.1",
+    "vite": "^8.3.5",
+    "vitest": "^5.1.0",
+    "vue": "^3.5.44",
+    "vue-tsc": "^3.3.14"
+  }
+}
