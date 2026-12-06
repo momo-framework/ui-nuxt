@@ -8,12 +8,12 @@ importers:
 
   .:
     dependencies:
-      '@anidzen/momo-themes':
+      '@momo-framework/themes':
         specifier: ^0.3.2
-        version: 0.3.2
-      '@anidzen/momo-ui':
+        version: 0.3.3
+      '@momo-framework/ui':
         specifier: ^0.16.0
-        version: 0.16.0(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.4)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(vue@3.5.44(typescript@5.9.3))
+        version: 0.16.5(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.4)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(vue@3.5.44(typescript@5.9.3))
       '@nuxt/kit':
         specifier: ^4.6.4
         version: 4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.4)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)))
@@ -65,23 +65,6 @@ importers:
         version: 3.3.14(typescript@5.9.3)
 
 packages:
-
-  '@anidzen/momo-motion@0.2.0':
-    resolution: {integrity: sha512-TvUOyXU2LssVpHdWekHD88vdlAIonp+qAALz0AcK2mic8SxjumxBVawtoOZztbhjRrGyAfUS5lOJE2HkwjSJ0Q==}
-    engines: {node: '>=22'}
-    peerDependencies:
-      vue: ^3.5.0
-
-  '@anidzen/momo-themes@0.3.2':
-    resolution: {integrity: sha512-wjfVdbGl4y7xpfiGO+GF+sTXRJc/Tszi7ypcS7i97KJdkwCjP03Lb8iUZlhSaqMMSkNQhskktK7Fp9z7HQTgaA==}
-    engines: {node: '>=22'}
-
-  '@anidzen/momo-ui@0.16.0':
-    resolution: {integrity: sha512-dolwGJxKmijhEwn2Oc7hV+GsGNztitxAvBYV6pN4SPeGzLWN/G7VU+J2FXHkJcSuwrdMKR2fY67B0kYXKA+Ozg==}
-    engines: {node: '>=22'}
-    hasBin: true
-    peerDependencies:
-      vue: ^3.5.0
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -745,6 +728,23 @@ packages:
     resolution: {integrity: sha512-JjTIaXZp9WzhUHpElrqPnl1AzBi/rvRs065F71+aTmlqvTMVkdbjZ8vfFl4nRlgJy+TPBw69ZK4pwFdmOAt4aA==}
     peerDependencies:
       rollup: ^1.20.0 || ^2.0.0 || ^3.0.0 || ^4.0.0
+
+  '@momo-framework/motion@0.2.0':
+    resolution: {integrity: sha512-13st7s4Ahzlf3BuOJgjvdRHQnyezpF8qTeM4c9KOQNrT8GBpcbQp9E3RLcg+bmmcQpxKZqrIbj06VST4zXXVOQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@momo-framework/themes@0.3.3':
+    resolution: {integrity: sha512-4qXSgiL3zHWQ14c1A1/fZhUMNFYvsmbO+Okdjtk/M655n/QxYRmcGR3dFOiR9wPsxL6ggaiNbDpGS79/9xFulw==}
+    engines: {node: '>=22'}
+
+  '@momo-framework/ui@0.16.5':
+    resolution: {integrity: sha512-Dg2N4zecxdkLx+kfUjAEFrz1Dl9gxjCswovie5TgEWMXlQcxChsDYictcXqoSboSvDaGdPkNt9VGhsoRrcfSrw==}
+    engines: {node: '>=22'}
+    hasBin: true
+    peerDependencies:
+      vue: ^3.5.0
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     resolution: {integrity: sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ==}
@@ -4449,27 +4449,6 @@ packages:
 
 snapshots:
 
-  '@anidzen/momo-motion@0.2.0(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.4)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(vue@3.5.44(typescript@5.9.3))':
-    dependencies:
-      gsap: 3.15.1
-      lenis: 1.3.27(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.4)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(vue@3.5.44(typescript@5.9.3))
-      vue: 3.5.44(typescript@5.9.3)
-    transitivePeerDependencies:
-      - '@nuxt/kit'
-      - react
-
-  '@anidzen/momo-themes@0.3.2': {}
-
-  '@anidzen/momo-ui@0.16.0(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.4)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(vue@3.5.44(typescript@5.9.3))':
-    dependencies:
-      '@anidzen/momo-motion': 0.2.0(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.4)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(vue@3.5.44(typescript@5.9.3))
-      '@anidzen/momo-themes': 0.3.2
-      uqr: 0.1.3
-      vue: 3.5.44(typescript@5.9.3)
-    transitivePeerDependencies:
-      - '@nuxt/kit'
-      - react
-
   '@babel/code-frame@7.29.7':
     dependencies:
       '@babel/helper-validator-identifier': 7.29.7
@@ -5069,6 +5048,27 @@ snapshots:
       '@rollup/pluginutils': 5.5.1(rollup@4.67.4)
       json5: 2.2.3
       rollup: 4.67.4
+
+  '@momo-framework/motion@0.2.0(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.4)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(vue@3.5.44(typescript@5.9.3))':
+    dependencies:
+      gsap: 3.15.1
+      lenis: 1.3.27(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.4)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(vue@3.5.44(typescript@5.9.3))
+      vue: 3.5.44(typescript@5.9.3)
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - react
+
+  '@momo-framework/themes@0.3.3': {}
+
+  '@momo-framework/ui@0.16.5(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.4)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(vue@3.5.44(typescript@5.9.3))':
+    dependencies:
+      '@momo-framework/motion': 0.2.0(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.16)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.4)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(vue@3.5.44(typescript@5.9.3))
+      '@momo-framework/themes': 0.3.3
+      uqr: 0.1.3
+      vue: 3.5.44(typescript@5.9.3)
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - react
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true

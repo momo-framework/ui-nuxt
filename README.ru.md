@@ -1,12 +1,15 @@
 <div align="center">
-  <img src="https://gitlab.com/anidzen/design-assets/-/raw/main/anidzen/TRANSPARENT_WHITE_RING.png" height="144px" alt="Anidzen Labs">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
   <h1>
-    @anidzen/momo-nuxt
+    @momo-framework/nuxt
   </h1>
 </div>
 
 <div align="center">
 
+  <a href="https://github.com/momo-framework/ui-nuxt/actions/workflows/ci.yml">
+    <img src="https://github.com/momo-framework/ui-nuxt/actions/workflows/ci.yml/badge.svg" alt="CI/CD"/>
+  </a>
   <img src="https://img.shields.io/badge/Nuxt-4-00DC82?style=flat-square&logo=nuxtdotjs&logoColor=white" alt="Nuxt 4"/>
   <img src="https://img.shields.io/badge/License-AGPL--3.0-lightgrey?style=flat-square" alt="License"/>
 
@@ -29,14 +32,14 @@
 - `theme` задаёт primary, surface, плотность, ripple и залитые поля поверх пресета: `theme: { primary: 'teal', surface: 'stone', density: 'compact' }`
 - `fonts: true` подключает установленные файлы `@fontsource` шрифтов пресета и называет недостающие в предупреждении
 - `dir: 'rtl'` ставит направление на `<html>`; `useTheme` и `momoTokens` импортируются сами, `useTheme()` стартует с темы, которая уже есть в CSS
-- Компоненты `@anidzen/momo-ui` автоимпортом с префиксом, по умолчанию `M`: `<MButton>`, `<MDataTable>`
+- Компоненты `@momo-framework/ui` автоимпортом с префиксом, по умолчанию `M`: `<MButton>`, `<MDataTable>`
 - `useToast`, `useConfirm`, `useField` и `useShell` автоимпортом
 - Ставит `@nuxtjs/color-mode`: схема в куке `momo-theme`, `data-theme` на `<html>` ставит его скрипт в `<head>` до первого кадра, поэтому тёмная страница не мигает белым; `useColorMode()` и `ThemeSwitcher` делят один выбор. `colorMode: false` отключает
 - Ставит `@nuxtjs/i18n` (`no_prefix`, язык в куке `momo-locale`) и регистрирует слова кита под `momo` для языков приложения; `LocaleSwitcher` переключает язык i18n. `i18n: false` отключает
 - Сообщения приложения лежат в `i18n/i18n.config.ts`; `@nuxtjs/i18n` читает этот файл только у слоя, в `nuxt.config` которого есть ключ `i18n`, поэтому приложение, которое оставляет настройки этому модулю, добавляет `i18n: { vueI18n: 'i18n.config.ts' }`
 - `unstyled: true` не подключает стили кита; `pt` передаётся кодом, так что функции от состояния работают в `nuxt.config`
 - `motion` включает анимации кита на GSAP: переход страниц и лейаутов для каждого маршрута, который не задал свой (`motion: { page: 'fade-up', layout: 'fade' }`), пресеты оверлеев (`overlays: { dialog: 'zoom-in' }`), плавный скролл (`smooth: true`), `speed` и `reducedMotion`. `useGsap`, `useMotion`, `useSmoothScroll`, `motionTransition`, `pageTransition`, `defineMotionPreset`, `motionEnter` и `motionLeave` импортируются сами, `v-reveal`, `v-parallax` и `v-magnetic` зарегистрированы. `motion: false` выключает движение кита: оверлеи и части компонентов появляются и прячутся сразу
-- С модулем идёт только голый кит. Необязательные части приносят свои Nuxt-модули и берут префикс, стили и язык из этого: графики `@anidzen/momo-charts/nuxt`, поле телефона `@anidzen/momo-phone/nuxt`
+- С модулем идёт только голый кит. Необязательные части приносят свои Nuxt-модули и берут префикс, стили и язык из этого: графики `@momo-framework/charts/nuxt`, поле телефона `@momo-framework/phone/nuxt`
 - `defaults` задаёт пропсы компонентов на всё приложение: `defaults: { Button: { variant: 'outline' }, Input: { size: 'sm' } }`; проп и ближайший `<MDefaults>` всё равно важнее
 - Reset кита и порядок слоёв `momo.reset, momo.tokens, momo.components, momo.preset` идут первыми в CSS приложения; `reset: false` ставит `data-m-reset="off"` на `<html>` в серверном HTML
 
@@ -47,16 +50,16 @@
 ## Быстрый старт
 
 ```bash
-pnpm add @anidzen/momo-nuxt
+pnpm add @momo-framework/nuxt
 ```
 
-Модуль сам приносит `@anidzen/momo-ui` и `@anidzen/momo-themes` одной версии: приложение импортирует из `@anidzen/momo-ui` и `@anidzen/momo-themes` через alias, которые регистрирует модуль, и больше ничего не ставит.
+Модуль сам приносит `@momo-framework/ui` и `@momo-framework/themes` одной версии: приложение импортирует из `@momo-framework/ui` и `@momo-framework/themes` через alias, которые регистрирует модуль, и больше ничего не ставит.
 
 ```ts
-import { carbon, definePreset } from '@anidzen/momo-themes'
+import { carbon, definePreset } from '@momo-framework/themes'
 
 export default defineNuxtConfig({
-  modules: ['@anidzen/momo-nuxt'],
+  modules: ['@momo-framework/nuxt'],
   momoUI: {
     preset: definePreset(carbon, { semantic: { focus: { style: 'dashed' } } }),
     theme: { primary: 'teal', density: 'compact' },
@@ -113,5 +116,5 @@ pnpm run build
 
 <div align="center">
   <sub>© 2024 - 2026 Anidzen Labs. Innovation through simplicity.</sub><br/>
-  <sub>Built by <a href="https://vahe-sargsyan.com/">w33bvGL</a></sub>
+  <sub>Built by <a href="https://anidzen.com">anidzen.com</a> and <a href="https://vahe-sargsyan.com/">w33bvGL</a></sub>
 </div>

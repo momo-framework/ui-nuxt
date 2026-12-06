@@ -10,11 +10,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
-- The module brings only the bare kit. `charts`, the import of `@anidzen/momo-charts`, its dependency and `momo-charts-skills` are gone: an app that wants charts adds `@anidzen/momo-charts/nuxt` to `modules` (ECharts no longer rides in every app). The phone input left the kit for `@anidzen/momo-phone/nuxt`.
+- The module brings only the bare kit. `charts`, the import of `@momo-framework/charts`, its dependency and `momo-charts-skills` are gone: an app that wants charts adds `@momo-framework/charts/nuxt` to `modules` (ECharts no longer rides in every app). The phone input left the kit for `@momo-framework/phone/nuxt`.
 
 ### Changed
 
-- On `@anidzen/momo-ui` 0.16.
+- On `@momo-framework/ui` 0.16.
 
 ## [0.7.5] - 2026-12-02
 
@@ -26,14 +26,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Every component of the kit is registered from its own module of `@anidzen/momo-ui` 0.15.28, so Vite puts it into the chunk of the page that uses it. `MPhoneInput` with `libphonenumber-js` and `MQrCode` with `uqr` no longer travel in the entry of the application. `MMotion` and `MMotionGroup` still come from the index.
-- On `@anidzen/momo-ui` 0.15.28: a select list is as wide as its field, and the phone shows a reserved example of its country.
+- Every component of the kit is registered from its own module of `@momo-framework/ui` 0.15.28, so Vite puts it into the chunk of the page that uses it. `MPhoneInput` with `libphonenumber-js` and `MQrCode` with `uqr` no longer travel in the entry of the application. `MMotion` and `MMotionGroup` still come from the index.
+- On `@momo-framework/ui` 0.15.28: a select list is as wide as its field, and the phone shows a reserved example of its country.
 
 ## [0.7.3] - 2026-11-30
 
 ### Changed
 
-- On `@anidzen/momo-ui` 0.15.23: `MSelect` with `multiple chips` keeps the choice as chips inside the field, and `MPhoneInput` lines up the numbers of several phones with a space after the flag.
+- On `@momo-framework/ui` 0.15.23: `MSelect` with `multiple chips` keeps the choice as chips inside the field, and `MPhoneInput` lines up the numbers of several phones with a space after the flag.
 
 ## [0.7.2] - 2026-11-26
 
@@ -45,61 +45,61 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- On `@anidzen/momo-ui` 0.15.1: the sidebar of `AppShell` scrolls only its navigation, the brand and the footer stay.
+- On `@momo-framework/ui` 0.15.1: the sidebar of `AppShell` scrolls only its navigation, the brand and the footer stay.
 
 ## [0.7.0] - 2026-11-18
 
 ### Changed
 
-- On `@anidzen/momo-ui` 0.15, `@anidzen/momo-charts` 0.3 and `@anidzen/momo-themes` 0.3.2.
+- On `@momo-framework/ui` 0.15, `@momo-framework/charts` 0.3 and `@momo-framework/themes` 0.3.2.
 
 ## [0.6.0] - 2026-11-17
 
 ### Added
 
-- The charts of `@anidzen/momo-charts` 0.2.1 come with the module: every chart under the prefix (`<MLineChart>`, `<MChartCard>`, `<MStatTrend>`), their styles and `useChart` auto-imported. ECharts loads on the client when the first chart mounts, so a page without charts carries none of it. `charts: false` leaves them out.
+- The charts of `@momo-framework/charts` 0.2.1 come with the module: every chart under the prefix (`<MLineChart>`, `<MChartCard>`, `<MStatTrend>`), their styles and `useChart` auto-imported. ECharts loads on the client when the first chart mounts, so a page without charts carries none of it. `charts: false` leaves them out.
 - `momo-charts-skills` comes with the module and puts `.claude/skills/momo-charts` into the app.
 
 ### Changed
 
-- On `@anidzen/momo-ui` 0.13.0: every motion of the kit runs on GSAP, and `motion: false` keeps the kit still instead of falling back to CSS transitions.
+- On `@momo-framework/ui` 0.13.0: every motion of the kit runs on GSAP, and `motion: false` keeps the kit still instead of falling back to CSS transitions.
 
 ## [0.5.2] - 2026-11-17
 
 ### Added
 
-- On `@anidzen/momo-ui` 0.12.2: reorderable rows of `MDataTable`, a tooltip without jitter, and the skill for AI agents with the notes and signatures of every component and composable.
-- `momo-ui-skills` comes with the module, so an app that installs only `@anidzen/momo-nuxt` runs `pnpm exec momo-ui-skills` and gets `.claude/skills/momo-ui`.
+- On `@momo-framework/ui` 0.12.2: reorderable rows of `MDataTable`, a tooltip without jitter, and the skill for AI agents with the notes and signatures of every component and composable.
+- `momo-ui-skills` comes with the module, so an app that installs only `@momo-framework/nuxt` runs `pnpm exec momo-ui-skills` and gets `.claude/skills/momo-ui`.
 
 ## [0.5.1] - 2026-11-14
 
 ### Added
 
-- `@anidzen/momo-themes` has an alias too: an app that builds a theme on the page, such as a theme playground, imports `createTheme` and the palettes from the copy the module brings.
+- `@momo-framework/themes` has an alias too: an app that builds a theme on the page, such as a theme playground, imports `createTheme` and the palettes from the copy the module brings.
 
 ## [0.5.0] - 2026-11-14
 
 ### Changed
 
-- The module brings the kit itself: `@anidzen/momo-ui` and `@anidzen/momo-themes` are its dependencies, not peers, so an app installs `@anidzen/momo-nuxt` alone and never ends up with a second copy of the kit next to the one the module was built for. The app imports types from `@anidzen/momo-ui` through the alias the module registers; components, composables and styles come from the same copy.
+- The module brings the kit itself: `@momo-framework/ui` and `@momo-framework/themes` are its dependencies, not peers, so an app installs `@momo-framework/nuxt` alone and never ends up with a second copy of the kit next to the one the module was built for. The app imports types from `@momo-framework/ui` through the alias the module registers; components, composables and styles come from the same copy.
 
 ## [0.4.2] - 2026-11-14
 
 ### Changed
 
-- Works with `@anidzen/momo-ui` 0.11: the calendar that zooms out to years and the date picker that takes a typed date.
+- Works with `@momo-framework/ui` 0.11: the calendar that zooms out to years and the date picker that takes a typed date.
 
 ## [0.4.1] - 2026-11-11
 
 ### Changed
 
-- On `@anidzen/momo-ui` ^0.10.1: `Rating`, `TagsInput`, `FileUpload`, `Tree`, `Calendar`, `DatePicker`, `Carousel`, `ColorPicker` and `CommandPalette` are auto-imported like the rest of the kit.
+- On `@momo-framework/ui` ^0.10.1: `Rating`, `TagsInput`, `FileUpload`, `Tree`, `Calendar`, `DatePicker`, `Carousel`, `ColorPicker` and `CommandPalette` are auto-imported like the rest of the kit.
 
 ## [0.4.0] - 2026-11-09
 
 ### Changed
 
-- `@anidzen/momo-ui` and `@anidzen/momo-themes` are peer dependencies: the app installs them and chooses their versions (`momo-ui` 0.9 and newer, `momo-themes` 0.3.1 and newer). `pnpm add @anidzen/momo-nuxt @anidzen/momo-ui @anidzen/momo-themes`.
+- `@momo-framework/ui` and `@momo-framework/themes` are peer dependencies: the app installs them and chooses their versions (`momo-ui` 0.9 and newer, `momo-themes` 0.3.1 and newer). `pnpm add @momo-framework/nuxt @momo-framework/ui @momo-framework/themes`.
 
 ### Fixed
 
@@ -115,7 +115,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- `@anidzen/momo-themes` 0.3 and `@anidzen/momo-ui` 0.5.1: `momoUI.preset` takes any of the twenty three presets, among them `cupertino`, `geist`, `fiori`, `brutal` and `terminal`, and the more button of the navigation opens a panel of links.
+- `@momo-framework/themes` 0.3 and `@momo-framework/ui` 0.5.1: `momoUI.preset` takes any of the twenty three presets, among them `cupertino`, `geist`, `fiori`, `brutal` and `terminal`, and the more button of the navigation opens a panel of links.
 
 ## [0.3.0] - 2026-11-06
 
@@ -129,14 +129,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Needs `@anidzen/momo-ui` 0.5: layout primitives, `Card`, `NumberInput`, `PinInput`, `Stepper` and the rest of the new components are auto-imported.
+- Needs `@momo-framework/ui` 0.5: layout primitives, `Card`, `NumberInput`, `PinInput`, `Stepper` and the rest of the new components are auto-imported.
 - Option `locale` is gone, the language comes from `@nuxtjs/i18n`; `useMomoColorMode` is gone, `useColorMode()` of `@nuxtjs/color-mode` takes its place.
 
 ## [0.2.0] - 2026-11-06
 
 ### Changed
 
-- Needs `@anidzen/momo-themes` 0.2 and `@anidzen/momo-ui` 0.3. The default preset is `material`; names are `material`, `aura`, `lara`, `nora`, `fluent`, `carbon`, `ant`.
+- Needs `@momo-framework/themes` 0.2 and `@momo-framework/ui` 0.3. The default preset is `material`; names are `material`, `aura`, `lara`, `nora`, `fluent`, `carbon`, `ant`.
 
 ### Added
 
@@ -149,7 +149,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Accepts `@anidzen/momo-ui` 0.2: `MAppShell`, `MNavList` and `MCombobox` are auto-imported with the rest, `useShell()` too.
+- Accepts `@momo-framework/ui` 0.2: `MAppShell`, `MNavList` and `MCombobox` are auto-imported with the rest, `useShell()` too.
 
 ## [0.1.1] - 2026-11-04
 
@@ -163,5 +163,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Module `momoUI` with `preset` by name or object, `css`, `prefix`, `unstyled`, `pt`, `locale`, `colorMode`.
 - Tokens of the preset built into a stylesheet at build time, the styles of the kit added unless unstyled.
-- Components of `@anidzen/momo-ui` auto-imported with the prefix; `useToast`, `useField`, `useMomoColorMode` auto-imported.
+- Components of `@momo-framework/ui` auto-imported with the prefix; `useToast`, `useField`, `useMomoColorMode` auto-imported.
 - `useMomoColorMode()` with the scheme in a cookie and `data-theme` on `<html>` from the server.

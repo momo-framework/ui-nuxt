@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useConfig } from '@anidzen/momo-ui'
+import { useConfig } from '@momo-framework/ui'
 
 const colorMode = useColorMode()
 const { locale } = useI18n()

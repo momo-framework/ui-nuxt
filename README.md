@@ -1,12 +1,15 @@
 <div align="center">
-  <img src="https://gitlab.com/anidzen/design-assets/-/raw/main/anidzen/TRANSPARENT_WHITE_RING.png" height="144px" alt="Anidzen Labs">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
   <h1>
-    @anidzen/momo-nuxt
+    @momo-framework/nuxt
   </h1>
 </div>
 
 <div align="center">
 
+  <a href="https://github.com/momo-framework/ui-nuxt/actions/workflows/ci.yml">
+    <img src="https://github.com/momo-framework/ui-nuxt/actions/workflows/ci.yml/badge.svg" alt="CI/CD"/>
+  </a>
   <img src="https://img.shields.io/badge/Nuxt-4-00DC82?style=flat-square&logo=nuxtdotjs&logoColor=white" alt="Nuxt 4"/>
   <img src="https://img.shields.io/badge/License-AGPL--3.0-lightgrey?style=flat-square" alt="License"/>
 
@@ -29,14 +32,14 @@
 - `theme` sets primary, surface, density, ripple and filled fields over the preset: `theme: { primary: 'teal', surface: 'stone', density: 'compact' }`
 - `fonts: true` adds the `@fontsource` stylesheets of the preset that are installed and names the missing ones in a warning
 - `dir: 'rtl'` puts the direction on `<html>`; `useTheme` and `momoTokens` are auto-imported, and `useTheme()` starts from the theme the stylesheet already has
-- Components of `@anidzen/momo-ui` auto-imported with a prefix, `M` by default: `<MButton>`, `<MDataTable>`
+- Components of `@momo-framework/ui` auto-imported with a prefix, `M` by default: `<MButton>`, `<MDataTable>`
 - `useToast`, `useConfirm`, `useField` and `useShell` auto-imported
 - Installs `@nuxtjs/color-mode` with the scheme in the `momo-theme` cookie and `data-theme` on `<html>` set by its script in `<head>` before the first frame, so a dark page never flashes white; `useColorMode()` and `ThemeSwitcher` share the choice. `colorMode: false` leaves it out
 - Installs `@nuxtjs/i18n` (`no_prefix`, the language in the `momo-locale` cookie) and registers the words of the kit under `momo` for the languages of the app; `LocaleSwitcher` switches the locale of i18n. `i18n: false` leaves it out
 - Messages of the app go into `i18n/i18n.config.ts`; `@nuxtjs/i18n` reads that file only for a layer whose `nuxt.config` has an `i18n` key, so an app that leaves the options to this module adds `i18n: { vueI18n: 'i18n.config.ts' }`
 - `unstyled: true` leaves out the styles of the kit; `pt` is passed as code, so functions of the state work in `nuxt.config`
 - `motion` turns on the motion of the kit on GSAP: a page and a layout transition for every route that does not set its own (`motion: { page: 'fade-up', layout: 'fade' }`), presets of the overlays (`overlays: { dialog: 'zoom-in' }`), smooth scroll (`smooth: true`), `speed` and `reducedMotion`. `useGsap`, `useMotion`, `useSmoothScroll`, `motionTransition`, `pageTransition`, `defineMotionPreset`, `motionEnter` and `motionLeave` are auto-imported, `v-reveal`, `v-parallax` and `v-magnetic` registered. `motion: false` keeps the kit still: overlays and the parts of components show and hide at once
-- Only the bare kit comes with the module. Optional parts bring their own Nuxt modules and take the prefix, the styles and the language from this one: charts `@anidzen/momo-charts/nuxt`, the phone input `@anidzen/momo-phone/nuxt`
+- Only the bare kit comes with the module. Optional parts bring their own Nuxt modules and take the prefix, the styles and the language from this one: charts `@momo-framework/charts/nuxt`, the phone input `@momo-framework/phone/nuxt`
 - `defaults` gives props to components across the app: `defaults: { Button: { variant: 'outline' }, Input: { size: 'sm' } }`; a prop and the nearest `<MDefaults>` still win
 - The reset of the kit and the layer order `momo.reset, momo.tokens, momo.components, momo.preset` come first in the CSS of the app; `reset: false` puts `data-m-reset="off"` on `<html>` in the server HTML
 
@@ -47,16 +50,16 @@ A CRM page rendered on the server must arrive in its final colours: a flash of t
 ## Quick start
 
 ```bash
-pnpm add @anidzen/momo-nuxt
+pnpm add @momo-framework/nuxt
 ```
 
-The module brings `@anidzen/momo-ui` and `@anidzen/momo-themes` itself, in one version: the app imports from `@anidzen/momo-ui` and `@anidzen/momo-themes` through the aliases the module registers and installs nothing else.
+The module brings `@momo-framework/ui` and `@momo-framework/themes` itself, in one version: the app imports from `@momo-framework/ui` and `@momo-framework/themes` through the aliases the module registers and installs nothing else.
 
 ```ts
-import { carbon, definePreset } from '@anidzen/momo-themes'
+import { carbon, definePreset } from '@momo-framework/themes'
 
 export default defineNuxtConfig({
-  modules: ['@anidzen/momo-nuxt'],
+  modules: ['@momo-framework/nuxt'],
   momoUI: {
     preset: definePreset(carbon, { semantic: { focus: { style: 'dashed' } } }),
     theme: { primary: 'teal', density: 'compact' },
@@ -113,5 +116,5 @@ pnpm run build
 
 <div align="center">
   <sub>© 2024 - 2026 Anidzen Labs. Innovation through simplicity.</sub><br/>
-  <sub>Built by <a href="https://vahe-sargsyan.com/">w33bvGL</a></sub>
+  <sub>Built by <a href="https://anidzen.com">anidzen.com</a> and <a href="https://vahe-sargsyan.com/">w33bvGL</a></sub>
 </div>

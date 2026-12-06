@@ -1,12 +1,15 @@
 <div align="center">
-  <img src="https://gitlab.com/anidzen/design-assets/-/raw/main/anidzen/TRANSPARENT_WHITE_RING.png" height="144px" alt="Anidzen Labs">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
   <h1>
-    @anidzen/momo-nuxt
+    @momo-framework/nuxt
   </h1>
 </div>
 
 <div align="center">
 
+  <a href="https://github.com/momo-framework/ui-nuxt/actions/workflows/ci.yml">
+    <img src="https://github.com/momo-framework/ui-nuxt/actions/workflows/ci.yml/badge.svg" alt="CI/CD"/>
+  </a>
   <img src="https://img.shields.io/badge/Nuxt-4-00DC82?style=flat-square&logo=nuxtdotjs&logoColor=white" alt="Nuxt 4"/>
   <img src="https://img.shields.io/badge/License-AGPL--3.0-lightgrey?style=flat-square" alt="License"/>
 
@@ -29,14 +32,14 @@
 - `theme`-ը պրեսեթի վրա սահմանում է primary, surface, խտություն, ripple և լցված դաշտեր․ `theme: { primary: 'teal', surface: 'stone', density: 'compact' }`
 - `fonts: true`-ն միացնում է պրեսեթի տեղադրված `@fontsource` ֆայլերը և նախազգուշացման մեջ անվանում բացակայողները
 - `dir: 'rtl'`-ը ուղղությունը դնում է `<html>`-ի վրա․ `useTheme`-ը և `momoTokens`-ը ներմուծվում են ինքնաշխատ, `useTheme()`-ը սկսում է CSS-ում արդեն եղած թեմայից
-- `@anidzen/momo-ui`-ի կոմպոնենտները ավտոիմպորտով՝ նախածանցով, լռելյայն `M`․ `<MButton>`, `<MDataTable>`
+- `@momo-framework/ui`-ի կոմպոնենտները ավտոիմպորտով՝ նախածանցով, լռելյայն `M`․ `<MButton>`, `<MDataTable>`
 - `useToast`, `useConfirm`, `useField` և `useShell` ավտոիմպորտով
 - Տեղադրում է `@nuxtjs/color-mode`-ը. սխեման `momo-theme` cookie-ում է, `data-theme`-ը `<html>`-ի վրա դնում է նրա սկրիպտը `<head>`-ում առաջին կադրից առաջ, ուստի մուգ էջը չի թարթում սպիտակով. `useColorMode()`-ը և `ThemeSwitcher`-ը կիսում են նույն ընտրությունը. `colorMode: false`-ն անջատում է
 - Տեղադրում է `@nuxtjs/i18n`-ը (`no_prefix`, լեզուն `momo-locale` cookie-ում) և գրանցում է կիտի բառերը `momo`-ի տակ հավելվածի լեզուների համար. `LocaleSwitcher`-ը փոխում է i18n-ի լեզուն. `i18n: false`-ն անջատում է
 - Հավելվածի հաղորդագրությունները դրվում են `i18n/i18n.config.ts`-ում․ `@nuxtjs/i18n`-ը այդ ֆայլը կարդում է միայն այն շերտի համար, որի `nuxt.config`-ում կա `i18n` բանալի, ուստի հավելվածը, որը կարգավորումները թողնում է այս մոդուլին, ավելացնում է `i18n: { vueI18n: 'i18n.config.ts' }`
 - `unstyled: true`-ն չի միացնում կիտի ոճերը․ `pt`-ն փոխանցվում է կոդով, ուստի վիճակից կախված ֆունկցիաներն աշխատում են `nuxt.config`-ում
 - `motion`-ը միացնում է կիտի անիմացիաները GSAP-ով. էջի և լեյաութի անցում ամեն երթուղու համար, որը չի տվել իրենը (`motion: { page: 'fade-up', layout: 'fade' }`), օվերլեյների պրեսեթներ (`overlays: { dialog: 'zoom-in' }`), սահուն սքրոլ (`smooth: true`), `speed` և `reducedMotion`. `useGsap`, `useMotion`, `useSmoothScroll`, `motionTransition`, `pageTransition`, `defineMotionPreset`, `motionEnter` և `motionLeave` ավտոիմպորտով են, `v-reveal`, `v-parallax` և `v-magnetic` գրանցված են. `motion: false`-ն անջատում է կիտի շարժումը. օվերլեյներն ու կոմպոնենտների մասերը հայտնվում և թաքնվում են միանգամից
-- Մոդուլի հետ գալիս է միայն մերկ կիտը։ Ոչ պարտադիր մասերը բերում են իրենց Nuxt մոդուլները՝ գծապատկերներ `@anidzen/momo-charts/nuxt`, հեռախոսի դաշտ `@anidzen/momo-phone/nuxt`
+- Մոդուլի հետ գալիս է միայն մերկ կիտը։ Ոչ պարտադիր մասերը բերում են իրենց Nuxt մոդուլները՝ գծապատկերներ `@momo-framework/charts/nuxt`, հեռախոսի դաշտ `@momo-framework/phone/nuxt`
 - `defaults`-ը տալիս է կոմպոնենտների props-ները ամբողջ հավելվածում. `defaults: { Button: { variant: 'outline' }, Input: { size: 'sm' } }`. prop-ը և մոտակա `<MDefaults>`-ը միևնույնն է ավելի կարևոր են
 - Կիտի reset-ը և `momo.reset, momo.tokens, momo.components, momo.preset` շերտերի կարգը հավելվածի CSS-ում առաջինն են. `reset: false`-ը սերվերային HTML-ում `<html>`-ի վրա դնում է `data-m-reset="off"`
 
@@ -47,16 +50,16 @@
 ## Արագ մեկնարկ
 
 ```bash
-pnpm add @anidzen/momo-nuxt
+pnpm add @momo-framework/nuxt
 ```
 
-Մոդուլն ինքն է բերում `@anidzen/momo-ui`-ն և `@anidzen/momo-themes`-ը մեկ տարբերակով․ հավելվածը ներմուծում է `@anidzen/momo-ui`-ից և `@anidzen/momo-themes`-ից մոդուլի գրանցած alias-ներով և ուրիշ ոչինչ չի տեղադրում։
+Մոդուլն ինքն է բերում `@momo-framework/ui`-ն և `@momo-framework/themes`-ը մեկ տարբերակով․ հավելվածը ներմուծում է `@momo-framework/ui`-ից և `@momo-framework/themes`-ից մոդուլի գրանցած alias-ներով և ուրիշ ոչինչ չի տեղադրում։
 
 ```ts
-import { carbon, definePreset } from '@anidzen/momo-themes'
+import { carbon, definePreset } from '@momo-framework/themes'
 
 export default defineNuxtConfig({
-  modules: ['@anidzen/momo-nuxt'],
+  modules: ['@momo-framework/nuxt'],
   momoUI: {
     preset: definePreset(carbon, { semantic: { focus: { style: 'dashed' } } }),
     theme: { primary: 'teal', density: 'compact' },
@@ -113,5 +116,5 @@ pnpm run build
 
 <div align="center">
   <sub>© 2024 - 2026 Anidzen Labs. Innovation through simplicity.</sub><br/>
-  <sub>Built by <a href="https://vahe-sargsyan.com/">w33bvGL</a></sub>
+  <sub>Built by <a href="https://anidzen.com">anidzen.com</a> and <a href="https://vahe-sargsyan.com/">w33bvGL</a></sub>
 </div>

@@ -3,10 +3,10 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { addComponent, addImports, addPluginTemplate, addTemplate, defineNuxtModule, useLogger } from '@nuxt/kit'
 import type { Nuxt } from '@nuxt/schema'
-import { createTheme, presets, toCss } from '@anidzen/momo-themes'
-import type { CssOptions, Preset, PresetName, ThemeOptions } from '@anidzen/momo-themes'
-import { components, directionOf, messages, nameOf } from '@anidzen/momo-ui'
-import type { ComponentDefaults, GlobalPassThrough, IconOptions, OverlayMotion, ReducedMotion, SmoothOptions } from '@anidzen/momo-ui'
+import { createTheme, presets, toCss } from '@momo-framework/themes'
+import type { CssOptions, Preset, PresetName, ThemeOptions } from '@momo-framework/themes'
+import { components, directionOf, messages, nameOf } from '@momo-framework/ui'
+import type { ComponentDefaults, GlobalPassThrough, IconOptions, OverlayMotion, ReducedMotion, SmoothOptions } from '@momo-framework/ui'
 
 type KitLocale = keyof typeof messages
 
@@ -81,7 +81,7 @@ function localeCodes(nuxt: Nuxt): string[] {
 
 export default defineNuxtModule<ModuleOptions>({
   meta: {
-    name: '@anidzen/momo-nuxt',
+    name: '@momo-framework/nuxt',
     configKey: 'momoUI',
     compatibility: { nuxt: '>=4.1.0' },
   },
@@ -116,10 +116,10 @@ export default defineNuxtModule<ModuleOptions>({
   },
   setup(options, nuxt) {
     const own = createRequire(import.meta.url)
-    const kit = dirname(own.resolve('@anidzen/momo-ui/package.json'))
+    const kit = dirname(own.resolve('@momo-framework/ui/package.json'))
     const entry = join(kit, 'dist', 'index.js')
-    nuxt.options.alias['@anidzen/momo-ui'] ??= kit
-    nuxt.options.alias['@anidzen/momo-themes'] ??= dirname(own.resolve('@anidzen/momo-themes/package.json'))
+    nuxt.options.alias['@momo-framework/ui'] ??= kit
+    nuxt.options.alias['@momo-framework/themes'] ??= dirname(own.resolve('@momo-framework/themes/package.json'))
     const base = typeof options.preset === 'string' ? presets[options.preset] : options.preset
     if (!base) {
       throw new Error(`momoUI.preset: "${String(options.preset)}" is not a preset of momo-themes (${Object.keys(presets).join(', ')})`)
@@ -209,7 +209,7 @@ export default defineNuxtModule<ModuleOptions>({
       ].filter(Boolean).join('\n'),
     })
 
-    nuxt.options.build.transpile.push('@anidzen/momo-ui', kit)
+    nuxt.options.build.transpile.push('@momo-framework/ui', kit)
 
     for (const name of Object.keys(components)) {
       const file = join(kit, 'dist', 'components', `${name}.js`)

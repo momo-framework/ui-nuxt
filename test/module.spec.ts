@@ -58,14 +58,14 @@ describe('momo-nuxt', async () => {
   it('takes every component of the kit from its own module, so a page loads only what it shows', () => {
     const declarations = readFileSync(join(useTestContext().nuxt!.options.buildDir, 'components.d.ts'), 'utf8')
 
-    expect(declarations).toMatch(/export const MDatePicker: typeof import\("[^"]*momo-ui\/dist\/components\/DatePicker"\)\['default'\]/)
-    expect(declarations).toMatch(/export const MQrCode: typeof import\("[^"]*momo-ui\/dist\/components\/QrCode"\)\['default'\]/)
-    expect(declarations).toMatch(/export const MMotion: typeof import\("[^"]*momo-ui\/dist\/index"\)\['Motion'\]/)
+    expect(declarations).toMatch(/export const MDatePicker: typeof import\("[^"]*@momo-framework\/ui\/dist\/components\/DatePicker"\)\['default'\]/)
+    expect(declarations).toMatch(/export const MQrCode: typeof import\("[^"]*@momo-framework\/ui\/dist\/components\/QrCode"\)\['default'\]/)
+    expect(declarations).toMatch(/export const MMotion: typeof import\("[^"]*@momo-framework\/ui\/dist\/index"\)\['Motion'\]/)
   })
 
   it('declares every component it registers by file, so an app keeps the types of props and events', () => {
     const declarations = readFileSync(join(useTestContext().nuxt!.options.buildDir, 'components.d.ts'), 'utf8')
-    const files = [...new Set([...declarations.matchAll(/typeof import\("([^"]*momo-ui\/dist\/components\/\w+)"\)/g)].map(match => match[1]!))]
+    const files = [...new Set([...declarations.matchAll(/typeof import\("([^"]*@momo-framework\/ui\/dist\/components\/\w+)"\)/g)].map(match => match[1]!))]
     const buildDir = useTestContext().nuxt!.options.buildDir
 
     expect(files.length).toBeGreaterThan(50)
