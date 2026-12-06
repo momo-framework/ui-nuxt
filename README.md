@@ -45,7 +45,7 @@
 
 ## Why
 
-A CRM page rendered on the server must arrive in its final colours: a flash of the light scheme in a dark office is the first thing a person sees every morning. The module computes the tokens at build time and reads the scheme from a cookie on the server, so the HTML is complete before any script runs.
+A page rendered on the server must arrive in its final colours: a flash of the light scheme in a dark room is the first thing a person sees on every visit. The module computes the tokens at build time and reads the scheme from a cookie on the server, so the HTML is complete before any script runs.
 
 ## Quick start
 
