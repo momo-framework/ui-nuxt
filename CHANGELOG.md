@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-06
+
+### Changed
+
+- The module installs `@momo-framework/ui` 0.17 and `@momo-framework/themes` 0.4. Overlays of the kit open in the top layer, an error toast stays until it is closed, and an unknown icon no longer loads from the Iconify API: the changes are in the CHANGELOG of the kit.
+- `SECURITY.md`: how to report a vulnerability privately on GitHub.
+
 ## [0.8.0] - 2026-12-04
 
 ### Removed
