@@ -106,7 +106,7 @@ pnpm run build
 
 ## Статус
 
-0.10, поддерживается. Настройки: `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`. Нужен Nuxt 4.1.
+0.11, поддерживается. Настройки: `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`. Нужен Nuxt 4.1.
 
 ## Лицензия
 

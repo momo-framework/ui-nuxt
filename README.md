@@ -106,7 +106,7 @@ pnpm run build
 
 ## Status
 
-0.10, maintained. Options: `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`. Needs Nuxt 4.1.
+0.11, maintained. Options: `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`. Needs Nuxt 4.1.
 
 ## License
 
