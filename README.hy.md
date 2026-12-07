@@ -39,7 +39,7 @@
 - Հավելվածի հաղորդագրությունները դրվում են `i18n/i18n.config.ts`-ում․ `@nuxtjs/i18n`-ը այդ ֆայլը կարդում է միայն այն շերտի համար, որի `nuxt.config`-ում կա `i18n` բանալի, ուստի հավելվածը, որը կարգավորումները թողնում է այս մոդուլին, ավելացնում է `i18n: { vueI18n: 'i18n.config.ts' }`
 - `unstyled: true`-ն չի միացնում կիտի ոճերը․ `pt`-ն փոխանցվում է կոդով, ուստի վիճակից կախված ֆունկցիաներն աշխատում են `nuxt.config`-ում
 - `motion`-ը միացնում է կիտի անիմացիաները GSAP-ով. էջի և լեյաութի անցում ամեն երթուղու համար, որը չի տվել իրենը (`motion: { page: 'fade-up', layout: 'fade' }`), օվերլեյների պրեսեթներ (`overlays: { dialog: 'zoom-in' }`), սահուն սքրոլ (`smooth: true`), `speed` և `reducedMotion`. `useGsap`, `useMotion`, `useSmoothScroll`, `motionTransition`, `pageTransition`, `defineMotionPreset`, `motionEnter` և `motionLeave` ավտոիմպորտով են, `v-reveal`, `v-parallax` և `v-magnetic` գրանցված են. `motion: false`-ն անջատում է կիտի շարժումը. օվերլեյներն ու կոմպոնենտների մասերը հայտնվում և թաքնվում են միանգամից
-- Մոդուլի հետ գալիս է միայն մերկ կիտը։ Ոչ պարտադիր մասերը բերում են իրենց Nuxt մոդուլները՝ գծապատկերներ `@momo-framework/charts/nuxt`, հեռախոսի դաշտ `@momo-framework/phone/nuxt`
+- Մոդուլի հետ գալիս է միայն մերկ կիտը։ Ոչ պարտադիր մասերը բերում են իրենց Nuxt մոդուլները՝ գծապատկերներ `@momo-framework/charts/nuxt`, հեռախոսի դաշտ `@momo-framework/phone/nuxt`, պատկերներ `@momo-framework/media/nuxt`, քարտեզներ `@momo-framework/maps/nuxt`, QR կոդ `@momo-framework/qrcode/nuxt`
 - `defaults`-ը տալիս է կոմպոնենտների props-ները ամբողջ հավելվածում. `defaults: { Button: { variant: 'outline' }, Input: { size: 'sm' } }`. prop-ը և մոտակա `<MDefaults>`-ը միևնույնն է ավելի կարևոր են
 - Կիտի reset-ը և `momo.reset, momo.tokens, momo.components, momo.preset` շերտերի կարգը հավելվածի CSS-ում առաջինն են. `reset: false`-ը սերվերային HTML-ում `<html>`-ի վրա դնում է `data-m-reset="off"`
 
@@ -106,7 +106,7 @@ pnpm run build
 
 ## Կարգավիճակ
 
-0.3, աջակցվում է։ Կարգավորումներ՝ `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`։ Պահանջվում է Nuxt 4.1։
+0.10, աջակցվում է։ Կարգավորումներ՝ `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`։ Պահանջվում է Nuxt 4.1։
 
 ## Լիցենզիա
 

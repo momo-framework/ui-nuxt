@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-07
+
+### Removed
+
+- `MQrCode` is no longer registered: the module installs `@momo-framework/ui` 0.18, where `QrCode` moved to `@momo-framework/qrcode`. An app with QR codes adds `@momo-framework/qrcode/nuxt` to `modules`.
+
+### Changed
+
+- The module installs `@momo-framework/ui` 0.18: GSAP loads when the browser is idle or on the first animation, and `useMotion().gsap` is a function, `const gsap = await useMotion().gsap()`.
+
 ## [0.9.0] - 2026-12-06
 
 ### Changed
