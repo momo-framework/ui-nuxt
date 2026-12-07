@@ -39,7 +39,7 @@
 - Messages of the app go into `i18n/i18n.config.ts`; `@nuxtjs/i18n` reads that file only for a layer whose `nuxt.config` has an `i18n` key, so an app that leaves the options to this module adds `i18n: { vueI18n: 'i18n.config.ts' }`
 - `unstyled: true` leaves out the styles of the kit; `pt` is passed as code, so functions of the state work in `nuxt.config`
 - `motion` turns on the motion of the kit on GSAP: a page and a layout transition for every route that does not set its own (`motion: { page: 'fade-up', layout: 'fade' }`), presets of the overlays (`overlays: { dialog: 'zoom-in' }`), smooth scroll (`smooth: true`), `speed` and `reducedMotion`. `useGsap`, `useMotion`, `useSmoothScroll`, `motionTransition`, `pageTransition`, `defineMotionPreset`, `motionEnter` and `motionLeave` are auto-imported, `v-reveal`, `v-parallax` and `v-magnetic` registered. `motion: false` keeps the kit still: overlays and the parts of components show and hide at once
-- Only the bare kit comes with the module. Optional parts bring their own Nuxt modules and take the prefix, the styles and the language from this one: charts `@momo-framework/charts/nuxt`, the phone input `@momo-framework/phone/nuxt`
+- Only the bare kit comes with the module. Optional parts bring their own Nuxt modules and take the prefix, the styles and the language from this one: charts `@momo-framework/charts/nuxt`, the phone input `@momo-framework/phone/nuxt`, images `@momo-framework/media/nuxt`, maps `@momo-framework/maps/nuxt`, the QR code `@momo-framework/qrcode/nuxt`
 - `defaults` gives props to components across the app: `defaults: { Button: { variant: 'outline' }, Input: { size: 'sm' } }`; a prop and the nearest `<MDefaults>` still win
 - The reset of the kit and the layer order `momo.reset, momo.tokens, momo.components, momo.preset` come first in the CSS of the app; `reset: false` puts `data-m-reset="off"` on `<html>` in the server HTML
 
@@ -106,7 +106,7 @@ pnpm run build
 
 ## Status
 
-0.3, maintained. Options: `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`. Needs Nuxt 4.1.
+0.10, maintained. Options: `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`. Needs Nuxt 4.1.
 
 ## License
 

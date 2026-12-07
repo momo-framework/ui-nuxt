@@ -22,7 +22,7 @@ describe('momo-nuxt', async () => {
 
     expect(html).toMatch(/class="m-selection-bar"[^>]*role="toolbar"[^>]*aria-label="Выбрано: 2"/)
     expect(html).toContain('Снять выбор')
-    expect(html).toMatch(/<svg[^>]*class="m-qr-code"[^>]*aria-label="QR-код"/)
+    expect(html).toMatch(/class="m-password-input"[\s\S]*aria-label="Показать пароль"/)
   })
 
   it('takes the scheme from the cookie of @nuxtjs/color-mode and paints data-theme before the first frame', async () => {
@@ -59,7 +59,8 @@ describe('momo-nuxt', async () => {
     const declarations = readFileSync(join(useTestContext().nuxt!.options.buildDir, 'components.d.ts'), 'utf8')
 
     expect(declarations).toMatch(/export const MDatePicker: typeof import\("[^"]*@momo-framework\/ui\/dist\/components\/DatePicker"\)\['default'\]/)
-    expect(declarations).toMatch(/export const MQrCode: typeof import\("[^"]*@momo-framework\/ui\/dist\/components\/QrCode"\)\['default'\]/)
+    expect(declarations).toMatch(/export const MEmptyState: typeof import\("[^"]*@momo-framework\/ui\/dist\/components\/EmptyState"\)\['default'\]/)
+    expect(declarations).not.toContain('MQrCode')
     expect(declarations).toMatch(/export const MMotion: typeof import\("[^"]*@momo-framework\/ui\/dist\/index"\)\['Motion'\]/)
   })
 

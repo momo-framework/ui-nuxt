@@ -12,7 +12,7 @@ const kit = useConfig()
     <MSpinner />
     <MStack gap="sm"><MNumberInput :model-value="2" aria-label="Count" /></MStack>
     <MSelectionBar :count="2" />
-    <MQrCode value="momo" />
+    <MPasswordInput aria-label="Пароль" />
     <p id="motion">{{ typeof pageTransition }} {{ typeof useSmoothScroll }}</p>
     <p id="mode">{{ colorMode.preference }}</p>
     <p id="locale">{{ locale }}</p>

@@ -39,7 +39,7 @@
 - Сообщения приложения лежат в `i18n/i18n.config.ts`; `@nuxtjs/i18n` читает этот файл только у слоя, в `nuxt.config` которого есть ключ `i18n`, поэтому приложение, которое оставляет настройки этому модулю, добавляет `i18n: { vueI18n: 'i18n.config.ts' }`
 - `unstyled: true` не подключает стили кита; `pt` передаётся кодом, так что функции от состояния работают в `nuxt.config`
 - `motion` включает анимации кита на GSAP: переход страниц и лейаутов для каждого маршрута, который не задал свой (`motion: { page: 'fade-up', layout: 'fade' }`), пресеты оверлеев (`overlays: { dialog: 'zoom-in' }`), плавный скролл (`smooth: true`), `speed` и `reducedMotion`. `useGsap`, `useMotion`, `useSmoothScroll`, `motionTransition`, `pageTransition`, `defineMotionPreset`, `motionEnter` и `motionLeave` импортируются сами, `v-reveal`, `v-parallax` и `v-magnetic` зарегистрированы. `motion: false` выключает движение кита: оверлеи и части компонентов появляются и прячутся сразу
-- С модулем идёт только голый кит. Необязательные части приносят свои Nuxt-модули и берут префикс, стили и язык из этого: графики `@momo-framework/charts/nuxt`, поле телефона `@momo-framework/phone/nuxt`
+- С модулем идёт только голый кит. Необязательные части приносят свои Nuxt-модули и берут префикс, стили и язык из этого: графики `@momo-framework/charts/nuxt`, поле телефона `@momo-framework/phone/nuxt`, изображения `@momo-framework/media/nuxt`, карты `@momo-framework/maps/nuxt`, QR-код `@momo-framework/qrcode/nuxt`
 - `defaults` задаёт пропсы компонентов на всё приложение: `defaults: { Button: { variant: 'outline' }, Input: { size: 'sm' } }`; проп и ближайший `<MDefaults>` всё равно важнее
 - Reset кита и порядок слоёв `momo.reset, momo.tokens, momo.components, momo.preset` идут первыми в CSS приложения; `reset: false` ставит `data-m-reset="off"` на `<html>` в серверном HTML
 
@@ -106,7 +106,7 @@ pnpm run build
 
 ## Статус
 
-0.3, поддерживается. Настройки: `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`. Нужен Nuxt 4.1.
+0.10, поддерживается. Настройки: `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`. Нужен Nuxt 4.1.
 
 ## Лицензия
 

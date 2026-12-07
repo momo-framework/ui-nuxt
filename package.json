@@ -1,6 +1,6 @@
 {
   "name": "@momo-framework/nuxt",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Nuxt module of Momo UI: preset tokens in the server HTML, auto-imported components, colour scheme from a cookie",
   "license": "AGPL-3.0-or-later",
   "author": "Vahe Sargsyan <w33bvGL>",
@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "@momo-framework/themes": "^0.4.0",
-    "@momo-framework/ui": "^0.17.0",
+    "@momo-framework/ui": "^0.18.0",
     "@nuxt/kit": "^4.7.1",
     "@nuxtjs/color-mode": "^4.2.0",
     "@nuxtjs/i18n": "10.8.0"
