@@ -106,7 +106,7 @@ pnpm run build
 
 ## Կարգավիճակ
 
-0.10, աջակցվում է։ Կարգավորումներ՝ `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`։ Պահանջվում է Nuxt 4.1։
+0.11, աջակցվում է։ Կարգավորումներ՝ `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`։ Պահանջվում է Nuxt 4.1։
 
 ## Լիցենզիա
 
