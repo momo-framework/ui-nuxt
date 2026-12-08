@@ -6,11 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.11.0] - 2026-12-07
+## [0.11.0] - 2026-12-08
 
 ### Changed
 
-- `@momo-framework/ui` ^0.19.0 instead of ^0.18.0: apps get the kit 0.19 with `momo-ui-skills`.
+- `@momo-framework/ui` ^0.20.0 instead of ^0.18.0: apps get the kit 0.20 with `MDurationInput`, at most three toasts, rows that lift when dragged and popups that stay at their field while they leave, and `momo-ui-skills` of 0.19.
 
 ## [0.10.0] - 2026-12-07
 
