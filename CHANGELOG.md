@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-10
+
+### Changed
+
+- `@momo-framework/ui` ^0.20.7 and `@momo-framework/themes` ^0.4.1: the module writes the tokens of themes 0.4.1, so dialogs and side panels of the kit 0.20.7 get their own surface (`--m-dialog-background`), and icons stand in the middle of buttons.
+
 ## [0.11.0] - 2026-12-08
 
 ### Changed
