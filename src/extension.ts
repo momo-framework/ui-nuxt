@@ -27,7 +27,11 @@ export interface Extension<Options extends ExtensionOptions> {
   setup?: (tools: ExtensionTools<Options>) => void | Promise<void>
 }
 
-export function defineExtension<Options extends ExtensionOptions = ExtensionOptions>({ name, configKey, from, components, imports = [], setup }: Extension<Options>): NuxtModule<Options> {
+export interface ExtensionModule<Options extends ExtensionOptions> extends NuxtModule<Options> {
+  getMeta: NonNullable<NuxtModule<Options>['getMeta']>
+}
+
+export function defineExtension<Options extends ExtensionOptions = ExtensionOptions>({ name, configKey, from, components, imports = [], setup }: Extension<Options>): ExtensionModule<Options> {
   return defineNuxtModule<Options>({
     meta: { name, configKey, compatibility: { nuxt: '>=4.1.0' } },
     moduleDependencies: { '@momo-framework/nuxt': {} },
@@ -51,5 +55,5 @@ export function defineExtension<Options extends ExtensionOptions = ExtensionOpti
       }
       addImports(imports.map(item => ({ name: item, from: self.file() })))
     },
-  }) as NuxtModule<Options>
+  }) as ExtensionModule<Options>
 }
