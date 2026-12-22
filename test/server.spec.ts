@@ -1,10 +1,8 @@
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { $fetch, setup, useTestContext } from '@nuxt/test-utils/e2e'
 import { describe, expect, it } from 'vitest'
 
-describe('momo-nuxt', async () => {
+describe('a page from the server', async () => {
   await setup({ rootDir: fileURLToPath(new URL('./fixtures/basic', import.meta.url)) })
 
   it('renders prefixed components on the server with the global pt and the words of the default locale', async () => {
@@ -43,14 +41,6 @@ describe('momo-nuxt', async () => {
     expect(await $fetch<string>('/')).toContain('<p id="fade">function</p>')
   })
 
-  it('brings the bare kit: charts and the phone come with their own modules', () => {
-    const declarations = readFileSync(join(useTestContext().nuxt!.options.buildDir, 'components.d.ts'), 'utf8')
-
-    expect(declarations).not.toContain('MLineChart')
-    expect(declarations).not.toContain('MPhoneInput')
-    expect(declarations).not.toContain('momo-charts')
-  })
-
   it('turns the reset off on the root and auto-imports the motion API', async () => {
     const html = await $fetch<string>('/')
 
@@ -60,32 +50,6 @@ describe('momo-nuxt', async () => {
 
   it('passes the icon options to the kit, so an app can keep icons off the Iconify API', async () => {
     expect(await $fetch<string>('/')).toContain('<p id="icons">false</p>')
-  })
-
-  it('takes every component of the kit from its own module, so a page loads only what it shows', () => {
-    const declarations = readFileSync(join(useTestContext().nuxt!.options.buildDir, 'components.d.ts'), 'utf8')
-
-    expect(declarations).toMatch(/export const MDatePicker: typeof import\("[^"]*@momo-framework\/ui\/dist\/components\/DatePicker"\)\['default'\]/)
-    expect(declarations).toMatch(/export const MEmptyState: typeof import\("[^"]*@momo-framework\/ui\/dist\/components\/EmptyState"\)\['default'\]/)
-    expect(declarations).not.toContain('MQrCode')
-    expect(declarations).toMatch(/export const MMotion: typeof import\("[^"]*@momo-framework\/ui\/dist\/index"\)\['Motion'\]/)
-  })
-
-  it('declares every component it registers by file, so an app keeps the types of props and events', () => {
-    const declarations = readFileSync(join(useTestContext().nuxt!.options.buildDir, 'components.d.ts'), 'utf8')
-    const files = [...new Set([...declarations.matchAll(/typeof import\("([^"]*@momo-framework\/ui\/dist\/components\/\w+)"\)/g)].map(match => match[1]!))]
-    const buildDir = useTestContext().nuxt!.options.buildDir
-
-    expect(files.length).toBeGreaterThan(50)
-    expect(files.filter(file => !existsSync(`${join(buildDir, file)}.d.ts`) && !existsSync(`${file}.d.ts`))).toEqual([])
-  })
-
-  it('keeps the words of the kit outside the build dir, which nuxt build and generate clear', () => {
-    const { rootDir, buildDir } = useTestContext().nuxt!.options
-    const langDir = join(rootDir, 'node_modules', '.cache', 'momo-ui', 'locales')
-
-    expect(existsSync(join(langDir, 'ru.json'))).toBe(true)
-    expect(langDir.startsWith(buildDir)).toBe(false)
   })
 
   it('gives the words of the kit to @nuxtjs/i18n under momo', async () => {

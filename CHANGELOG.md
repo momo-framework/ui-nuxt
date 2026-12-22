@@ -6,12 +6,39 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-22
+
+The module moves to the kit 0.22, themes 0.5 and motion 0.6.
+
+| Before | Now |
+| --- | --- |
+| functions in `pt` and `defaults` of `nuxt.config` | `momo.config.ts` next to `app.vue` |
+| GSAP comes with the kit | `pnpm add gsap` in the app that uses `useGsap`, `v-reveal`, `v-parallax` or `v-magnetic` |
+| Lenis comes with the kit | `pnpm add lenis` in the app that uses `useSmoothScroll` or `motion.smooth` |
+
 ### Added
+
+- `momo.config.ts` holds functions of `pt`, `defaults` and own motion presets. The app imports it, so closures and methods work on the server and in the browser.
+- `lang` and `dir` of `<html>` follow the language in the server HTML and after a switch, so an Arabic page arrives right to left.
+- `conversation: false` leaves out the components of a chat and their styles, `timeZone` sets the time zone of dates in the kit, and `ptOptions` sets whether the `pt` of a component joins the global one.
+- `@momo-framework/nuxt/extension` exports `defineExtension`, the shared base of the Nuxt modules of charts, maps, media, phone, qrcode and markdown.
 
 - `withViewTransition` of the kit is auto-imported: `withViewTransition(() => { colorMode.preference = 'dark' })` fades the page to the new scheme in one step, and changes at once with `prefers-reduced-motion`.
 
+### Changed
+
+- Components are registered from `@momo-framework/ui/catalog`, each from its own file. The module no longer scans the folder of the kit and no longer falls back to the whole kit.
+- A function, a date or a class instance in `momoUI` of `nuxt.config` stops the build with the path of the field, such as `momoUI.pt.button.root`.
+- The plugin of the kit is a typed file of the module instead of generated text.
+
 ### Fixed
 
+- `i18n: { locales: ['en', 'ru'] }` gives two languages. Before, Nuxt joined the list with the default one and Armenian was added too.
+- `ru-RU` gets the Russian words of the kit in the server HTML.
+- The words of the kit are written to the build folder, only for the languages of the app, so a build works with a read-only `node_modules`.
+- An alias of the app for `@momo-framework/ui` now serves the plugin, the components and the auto-imports as well, so all of them share one kit.
+- `motion: false` no longer registers `MMotion` and `MMotionGroup`.
+- The warning about fonts names each missing file.
 - `@nuxtjs/color-mode` runs with `disableTransition: true`, so buttons, fields and tables no longer repaint each at its own pace when the scheme changes.
 
 ## [0.11.1] - 2026-12-10

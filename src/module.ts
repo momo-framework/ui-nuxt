@@ -1,12 +1,19 @@
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { dirname, join } from 'node:path'
-import { addComponent, addImports, addPluginTemplate, addTemplate, defineNuxtModule, useLogger } from '@nuxt/kit'
+import { basename, dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { addComponent, addImports, addPlugin, addTemplate, addTypeTemplate, createResolver, defineNuxtModule, findPath, useLogger } from '@nuxt/kit'
 import type { Nuxt } from '@nuxt/schema'
+import type { MotionSetup, ReducedMotion } from '@momo-framework/motion'
+import type { SmoothOptions } from '@momo-framework/motion/smooth'
 import { createTheme, presets, toCss } from '@momo-framework/themes'
 import type { CssOptions, Preset, PresetName, ThemeOptions } from '@momo-framework/themes'
-import { components, directionOf, messages, nameOf } from '@momo-framework/ui'
-import type { ComponentDefaults, GlobalPassThrough, IconOptions, OverlayMotion, ReducedMotion, SmoothOptions } from '@momo-framework/ui'
+import { directionOf, messages, nameOf } from '@momo-framework/ui'
+import type { ComponentDefaults, GlobalPassThrough, IconOptions, MomoUIOptions, OverlayMotion } from '@momo-framework/ui'
+import type { catalog as Catalog } from '@momo-framework/ui/catalog'
+import { canResolve, sharePackage } from './packages'
+import type { Package } from './packages'
+import { plain } from './plain'
 
 type KitLocale = keyof typeof messages
 
@@ -16,9 +23,12 @@ export interface ModuleOptions {
   css: CssOptions
   fonts: boolean
   dir: 'ltr' | 'rtl' | 'auto'
+  timeZone?: string
   prefix: string
   unstyled: boolean
+  conversation: boolean
   pt: GlobalPassThrough
+  ptOptions?: MomoUIOptions['ptOptions']
   i18n: false | {
     locales: string[]
     defaultLocale: string
@@ -42,7 +52,12 @@ export interface MotionModuleOptions {
   reducedMotion?: ReducedMotion
 }
 
-const MOTION_IMPORTS = ['useGsap', 'useMotion', 'useSmoothScroll', 'motionTransition', 'pageTransition', 'defineMotionPreset', 'motionEnter', 'motionLeave']
+export type MomoConfig = Pick<MomoUIOptions, 'pt' | 'ptOptions' | 'defaults' | 'icons' | 'timeZone'> & {
+  motion?: Pick<MotionSetup, 'engine' | 'smooth' | 'preload' | 'presets'>
+}
+
+const KIT_IMPORTS = ['useToast', 'useConfirm', 'useField', 'useShell', 'useTheme', 'withViewTransition']
+const MOTION_IMPORTS = ['useMotion', 'motionTransition', 'pageTransition', 'defineMotionPreset', 'motionEnter', 'motionLeave']
 
 const LAYERS = '@layer momo.reset, momo.tokens, momo.components, momo.preset;\n'
 
@@ -54,6 +69,7 @@ const DEFAULTS: ModuleOptions = {
   dir: 'auto',
   prefix: 'M',
   unstyled: false,
+  conversation: true,
   pt: {},
   i18n: { locales: ['en', 'ru', 'hy'], defaultLocale: 'en' },
   colorMode: { storageKey: 'momo-theme', preference: 'system' },
@@ -63,8 +79,7 @@ const DEFAULTS: ModuleOptions = {
   icons: {},
 }
 
-function optionsOf(nuxt: Nuxt): ModuleOptions {
-  const own = (nuxt.options as { momoUI?: Partial<ModuleOptions> }).momoUI ?? {}
+function withDefaults(own: Partial<ModuleOptions> = {}): ModuleOptions {
   return {
     ...DEFAULTS,
     ...own,
@@ -74,9 +89,26 @@ function optionsOf(nuxt: Nuxt): ModuleOptions {
   }
 }
 
+interface I18nKeys {
+  locales?: (string | { code: string })[]
+}
+
+function i18nOf({ i18n, modules = [] }: { i18n?: I18nKeys | false, modules?: unknown[] }): I18nKeys[] {
+  const inline = modules.flatMap(entry => (Array.isArray(entry) && entry[0] === '@nuxtjs/i18n' ? [entry[1] as I18nKeys | undefined ?? {}] : []))
+  return i18n ? [i18n, ...inline] : inline
+}
+
 function localeCodes(nuxt: Nuxt): string[] {
-  const locales = (nuxt.options as { i18n?: { locales?: (string | { code: string })[] } }).i18n?.locales ?? []
-  return locales.map(locale => (typeof locale === 'string' ? locale : locale.code))
+  const locales = nuxt.options._layers.flatMap(layer => i18nOf(layer.config as Parameters<typeof i18nOf>[0])).flatMap(keys => keys.locales ?? [])
+  return [...new Set(locales.map(locale => (typeof locale === 'string' ? locale : locale.code)))]
+}
+
+const aboutLocale = (code: string) => ({ code, language: code, name: nameOf(code), dir: directionOf(code) })
+
+const isKitLocale = (code: string): code is KitLocale => Object.hasOwn(messages, code)
+
+function wordsFor(code: string): KitLocale | undefined {
+  return [code, code.split(/[-_]/)[0] ?? code].find(isKitLocale)
 }
 
 export default defineNuxtModule<ModuleOptions>({
@@ -85,9 +117,8 @@ export default defineNuxtModule<ModuleOptions>({
     configKey: 'momoUI',
     compatibility: { nuxt: '>=4.1.0' },
   },
-  defaults: DEFAULTS,
   moduleDependencies(nuxt) {
-    const options = optionsOf(nuxt)
+    const options = withDefaults((nuxt.options as { momoUI?: Partial<ModuleOptions> }).momoUI)
     const dependencies: Record<string, { defaults?: Record<string, unknown> }> = {}
     if (options.i18n) {
       const own = localeCodes(nuxt).length > 0
@@ -96,7 +127,7 @@ export default defineNuxtModule<ModuleOptions>({
           strategy: 'no_prefix',
           defaultLocale: options.i18n.defaultLocale,
           detectBrowserLanguage: { useCookie: true, cookieKey: 'momo-locale', redirectOn: 'root' },
-          ...(own ? {} : { locales: options.i18n.locales.map(code => ({ code, language: code, name: nameOf(code), dir: directionOf(code) })) }),
+          ...(own ? {} : { locales: options.i18n.locales.map(aboutLocale) }),
         },
       }
     }
@@ -115,62 +146,32 @@ export default defineNuxtModule<ModuleOptions>({
     }
     return dependencies
   },
-  setup(options, nuxt) {
-    const own = createRequire(import.meta.url)
-    const kit = dirname(own.resolve('@momo-framework/ui/package.json'))
-    const entry = join(kit, 'dist', 'index.js')
-    nuxt.options.alias['@momo-framework/ui'] ??= kit
-    nuxt.options.alias['@momo-framework/themes'] ??= dirname(own.resolve('@momo-framework/themes/package.json'))
+  async setup(given, nuxt) {
+    const options = withDefaults(given)
+    const { resolve } = createResolver(import.meta.url)
+    const kit = sharePackage(nuxt, '@momo-framework/ui', import.meta.url)
+    const inKit = join(kit.root, 'package.json')
+    const themes = sharePackage(nuxt, '@momo-framework/themes', inKit)
+    const engine = sharePackage(nuxt, '@momo-framework/motion', inKit)
+    const { motion } = options
+
     const base = typeof options.preset === 'string' ? presets[options.preset] : options.preset
     if (!base) {
-      throw new Error(`momoUI.preset: "${String(options.preset)}" is not a preset of momo-themes (${Object.keys(presets).join(', ')})`)
+      throw new Error(`momoUI.preset: "${String(options.preset)}" is not a preset of ${themes.name} (${Object.keys(presets).join(', ')})`)
     }
-    const preset = createTheme(base, options.theme)
+    const preset = createTheme(plain(base, 'momoUI.preset'), options.theme)
 
-    const tokens = addTemplate({
-      filename: 'momo-ui/tokens.css',
-      getContents: () => toCss(preset, options.css),
-      write: true,
-    })
-    const layers = addTemplate({ filename: 'momo-ui/layers.css', getContents: () => LAYERS, write: true })
-    nuxt.options.css.unshift(layers.dst, tokens.dst)
-    if (!options.unstyled) {
-      nuxt.options.css.splice(2, 0, join(kit, 'dist', 'styles.css'))
-    }
+    addStyles(nuxt, options, preset, kit)
     if (options.fonts) {
-      const resolve = createRequire(`${nuxt.options.rootDir}/package.json`).resolve
-      const missing = new Set<string>()
-      for (const file of preset.options.fonts) {
-        try {
-          resolve(file)
-          nuxt.options.css.push(file)
-        }
-        catch {
-          missing.add(file.split('/').slice(0, 2).join('/'))
-        }
-      }
-      if (missing.size > 0) {
-        useLogger('momo-ui').warn(`Fonts of the ${preset.name} preset are not installed, the page falls back to system fonts: pnpm add ${[...missing].join(' ')}`)
-      }
+      addFonts(nuxt, preset)
     }
-    if (options.dir !== 'auto') {
-      nuxt.options.app.head.htmlAttrs = { ...nuxt.options.app.head.htmlAttrs, dir: options.dir }
+    nuxt.options.app.head.htmlAttrs = {
+      ...nuxt.options.app.head.htmlAttrs,
+      ...(options.dir === 'auto' ? {} : { dir: options.dir }),
+      ...(options.reset ? {} : { 'data-m-reset': 'off' }),
     }
-    if (!options.reset) {
-      nuxt.options.app.head.htmlAttrs = { ...nuxt.options.app.head.htmlAttrs, 'data-m-reset': 'off' }
-    }
-
     if (options.i18n) {
-      const langDir = join(nuxt.options.rootDir, 'node_modules', '.cache', 'momo-ui', 'locales')
-      mkdirSync(langDir, { recursive: true })
-      for (const code of Object.keys(messages) as KitLocale[]) {
-        writeFileSync(join(langDir, `${code}.json`), JSON.stringify(messages[code]))
-      }
-      nuxt.hook('i18n:registerModule', (register) => {
-        const wanted = new Set(localeCodes(nuxt))
-        const locales = (Object.keys(messages) as KitLocale[]).filter(code => wanted.size === 0 || wanted.has(code)).map(code => ({ code, file: `${code}.json` }))
-        register({ langDir, locales })
-      })
+      addWords(nuxt, options.i18n.locales)
     }
 
     nuxt.options.runtimeConfig.public.momoUI = {
@@ -180,69 +181,153 @@ export default defineNuxtModule<ModuleOptions>({
       prefix: options.prefix,
     }
 
-    const motion = options.motion
-    const engine = motion === false ? false : { overlays: motion.overlays, smooth: motion.smooth, speed: motion.speed, reducedMotion: motion.reducedMotion }
-
-    addPluginTemplate({
-      filename: 'momo-ui/plugin.mjs',
+    const has = { gsap: motion !== false && canResolve('gsap', engine.root), lenis: motion !== false && canResolve('lenis', engine.root) }
+    if (motion && motion.smooth && !has.lenis) {
+      throw new Error('momoUI.motion.smooth needs Lenis in the app: pnpm add lenis')
+    }
+    const own = await configFile(nuxt)
+    const code = optionsCode({ options, preset, engine, own, has, merge: resolve('./runtime/merge') })
+    addTemplate({ filename: 'momo-ui/options.mjs', getContents: () => code, write: true })
+    addTypeTemplate({
+      filename: 'types/momo-ui-options.d.ts',
       getContents: () => [
-        `import { defineNuxtPlugin } from '#app'`,
-        options.colorMode ? `import { computed } from 'vue'` : '',
-        options.colorMode ? `import { useColorMode } from '#imports'` : '',
-        `import { install${motion && (motion.page || motion.layout) ? ', pageTransition' : ''} } from ${JSON.stringify(entry)}`,
-        motion && (motion.page || motion.layout) ? `import { addRouteMiddleware } from '#app'` : '',
-        `const current = ${JSON.stringify(preset)}`,
-        `export default defineNuxtPlugin({`,
-        `  name: 'momo-ui',`,
-        `  dependsOn: [${options.i18n ? `'i18n:plugin'` : ''}],`,
-        `  setup(nuxtApp) {`,
-        options.colorMode
-          ? `    const scheme = useColorMode()\n    const colorMode = { mode: computed(() => scheme.preference), set: (mode) => { scheme.preference = mode } }`
-          : `    const colorMode = undefined`,
-        `    install(nuxtApp.vueApp, { preset: false, current, css: ${JSON.stringify(options.css)}, components: false, unstyled: ${JSON.stringify(options.unstyled)}, i18n: ${options.i18n ? 'nuxtApp.$i18n' : 'false'}, colorMode, pt: ${serialize(options.pt)}, defaults: ${serialize(options.defaults)}, reset: ${JSON.stringify(options.reset)}, motion: ${serialize(engine)}, icons: ${serialize(options.icons)} })`,
-        motion && motion.page ? `    const page = pageTransition(${JSON.stringify(motion.page)})` : '',
-        motion && motion.layout ? `    const layout = pageTransition(${JSON.stringify(motion.layout)})` : '',
-        motion && (motion.page || motion.layout)
-          ? `    addRouteMiddleware('momo-motion', (to) => {${motion.page ? ' if (to.meta.pageTransition === undefined) to.meta.pageTransition = page;' : ''}${motion.layout ? ' if (to.meta.layoutTransition === undefined) to.meta.layoutTransition = layout;' : ''} }, { global: true })`
-          : '',
-        `  },`,
-        `})`,
-      ].filter(Boolean).join('\n'),
-    })
+        `declare module '#build/momo-ui/options.mjs' {`,
+        `  import type { MomoUIOptions } from '@momo-framework/ui'`,
+        `  export const options: Omit<MomoUIOptions, 'preset' | 'i18n' | 'colorMode'> & { sharedScheme: boolean }`,
+        `  export const transitions: { page: string | false, layout: string | false }`,
+        `}`,
+      ].join('\n'),
+    }, { nuxt: true, nitro: false })
 
-    nuxt.options.build.transpile.push('@momo-framework/ui', kit)
-
-    for (const name of Object.keys(components)) {
-      const file = join(kit, 'dist', 'components', `${name}.js`)
-      addComponent(existsSync(file)
-        ? { name: `${options.prefix}${name}`, export: 'default', filePath: file }
-        : { name: `${options.prefix}${name}`, export: name, filePath: entry })
+    addPlugin(resolve(options.i18n ? './runtime/plugin.i18n' : './runtime/plugin'))
+    if (motion && (motion.page || motion.layout)) {
+      addPlugin(resolve('./runtime/transitions'))
+    }
+    if (has.gsap) {
+      addPlugin(resolve('./runtime/directives'))
     }
 
+    const { catalog } = await import(pathToFileURL(kit.file('./catalog')).href) as { catalog: typeof Catalog }
+    for (const { name, group, public: shown } of catalog) {
+      if (!shown || (group === 'motion' && motion === false) || (group === 'conversation' && !options.conversation)) {
+        continue
+      }
+      addComponent(group === 'motion'
+        ? { name: `${options.prefix}${name}`, export: name, filePath: engine.file() }
+        : { name: `${options.prefix}${name}`, export: 'default', filePath: kit.file(`./components/${name}`) })
+    }
+
+    const from = (names: string[], file: string) => names.map(name => ({ name, from: file }))
     addImports([
-      { name: 'useToast', from: entry },
-      { name: 'useConfirm', from: entry },
-      { name: 'useField', from: entry },
-      { name: 'useShell', from: entry },
-      { name: 'useTheme', from: entry },
-      { name: 'withViewTransition', from: entry },
-      { name: 'tokens', as: 'momoTokens', from: entry },
-      ...(motion === false ? [] : MOTION_IMPORTS.map(name => ({ name, from: entry }))),
+      ...from(KIT_IMPORTS, kit.file()),
+      { name: 'tokens', as: 'momoTokens', from: kit.file() },
+      ...(motion === false ? [] : from(MOTION_IMPORTS, engine.file())),
+      ...(has.gsap ? from(['useGsap'], engine.file('./gsap')) : []),
+      ...(has.lenis ? from(['useSmoothScroll'], engine.file('./smooth')) : []),
     ])
   },
 })
 
-function serialize(value: unknown): string {
-  if (typeof value === 'function') {
-    return value.toString()
+function addStyles(nuxt: Nuxt, options: ModuleOptions, preset: Preset, kit: Package): void {
+  const layers = addTemplate({ filename: 'momo-ui/layers.css', getContents: () => LAYERS, write: true })
+  const tokens = addTemplate({ filename: 'momo-ui/tokens.css', getContents: () => toCss(preset, options.css), write: true })
+  const looks = options.unstyled ? [] : [kit.file('./styles.css'), ...(options.conversation ? [kit.file('./conversation.css')] : [])]
+  nuxt.options.css.unshift(layers.dst, tokens.dst, ...looks)
+}
+
+function addFonts(nuxt: Nuxt, preset: Preset): void {
+  const { resolve } = createRequire(`${nuxt.options.rootDir}/package.json`)
+  const missing = preset.options.fonts.filter((file) => {
+    try {
+      resolve(file)
+      return false
+    }
+    catch {
+      return true
+    }
+  })
+  nuxt.options.css.push(...preset.options.fonts.filter(file => !missing.includes(file)))
+  if (missing.length > 0) {
+    const packages = [...new Set(missing.map(file => file.split('/').slice(0, 2).join('/')))]
+    useLogger('momo-ui').warn(`The ${preset.name} preset misses the fonts ${missing.join(', ')}, the page falls back to system fonts for them: pnpm add ${packages.join(' ')}`)
   }
-  if (Array.isArray(value)) {
-    return `[${value.map(serialize).join(', ')}]`
+}
+
+function addWords(nuxt: Nuxt, chosen: string[]): void {
+  const files = new Map<KitLocale, string>()
+  const fileOf = (code: KitLocale): string => {
+    const known = files.get(code)
+    if (known) {
+      return known
+    }
+    const words = JSON.stringify(messages[code])
+    const { dst } = addTemplate({ filename: `momo-ui/locales/${code}.json`, getContents: () => words, write: true })
+    mkdirSync(dirname(dst), { recursive: true })
+    writeFileSync(dst, words)
+    files.set(code, dst)
+    return dst
   }
-  if (value && typeof value === 'object') {
-    return `{ ${Object.entries(value).map(([key, item]) => `${JSON.stringify(key)}: ${serialize(item)}`).join(', ')} }`
+  nuxt.hook('i18n:registerModule', (register) => {
+    const own = localeCodes(nuxt)
+    const locales = (own.length > 0 ? own : chosen).flatMap((code) => {
+      const words = wordsFor(code)
+      const about = own.length > 0 ? { code } : aboutLocale(code)
+      return words || own.length === 0 ? [{ ...about, files: words ? [basename(fileOf(words))] : [] }] : []
+    })
+    register({ langDir: join(nuxt.options.buildDir, 'momo-ui/locales'), locales: locales as Parameters<typeof register>[0]['locales'] })
+  })
+}
+
+async function configFile(nuxt: Nuxt): Promise<string | null> {
+  for (const layer of nuxt.options._layers) {
+    const found = await findPath(join(layer.config.srcDir, 'momo.config'), { extensions: ['.ts', '.mts', '.js', '.mjs'] })
+    if (found) {
+      return found
+    }
   }
-  return JSON.stringify(value)
+  return null
+}
+
+interface OptionsCode {
+  options: ModuleOptions
+  preset: Preset
+  engine: Package
+  own: string | null
+  has: { gsap: boolean, lenis: boolean }
+  merge: string
+}
+
+function optionsCode({ options, preset, engine, own, has, merge }: OptionsCode): string {
+  const { motion } = options
+  const smooth = motion && motion.smooth
+  const passed = {
+    current: preset,
+    css: plain(options.css, 'momoUI.css'),
+    dir: options.dir === 'auto' ? undefined : options.dir,
+    timeZone: options.timeZone,
+    unstyled: options.unstyled,
+    pt: plain(options.pt, 'momoUI.pt'),
+    ptOptions: options.ptOptions,
+    defaults: plain(options.defaults, 'momoUI.defaults'),
+    reset: options.reset,
+    icons: plain(options.icons, 'momoUI.icons'),
+    sharedScheme: options.colorMode !== false,
+    motion: motion && plain({ overlays: motion.overlays, speed: motion.speed, reducedMotion: motion.reducedMotion }, 'momoUI.motion'),
+  }
+  const parts = [
+    has.gsap ? 'engine: gsapEngine()' : '',
+    smooth ? `smooth: smoothScroll(${smooth === true ? '' : JSON.stringify(plain(smooth, 'momoUI.motion.smooth'))})` : '',
+  ].filter(Boolean)
+  return [
+    has.gsap ? `import { gsapEngine } from ${JSON.stringify(engine.file('./gsap'))}` : '',
+    smooth ? `import { smoothScroll } from ${JSON.stringify(engine.file('./smooth'))}` : '',
+    own ? `import own from ${JSON.stringify(own)}` : '',
+    own ? `import { mergeOptions } from ${JSON.stringify(merge)}` : '',
+    `const passed = ${JSON.stringify(passed)}`,
+    parts.length > 0 ? `Object.assign(passed.motion, { ${parts.join(', ')} })` : '',
+    `export const options = ${own ? 'mergeOptions(passed, own)' : 'passed'}`,
+    `export const transitions = ${JSON.stringify({ page: (motion && motion.page) || false, layout: (motion && motion.layout) || false })}`,
+  ].filter(Boolean).join('\n')
 }
 
 declare module '@nuxt/schema' {
