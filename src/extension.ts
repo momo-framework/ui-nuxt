@@ -15,6 +15,7 @@ export interface ExtensionTools<Options> {
   nuxt: Nuxt
   self: Package
   addPlugin: (code: string) => void
+  serveFiles: (dir: string, baseURL: string, maxAge: number) => void
 }
 
 export interface Extension<Options extends ExtensionOptions> {
@@ -40,6 +41,7 @@ export function defineExtension<Options extends ExtensionOptions = ExtensionOpti
         nuxt,
         self,
         addPlugin: code => void addPluginTemplate({ filename: join('momo-extensions', `${name.split('/').at(-1)}.mjs`), getContents: () => code }),
+        serveFiles: (dir, baseURL, maxAge) => void nuxt.hook('nitro:config', config => void (config.publicAssets ??= []).push({ dir, baseURL, maxAge })),
       })
       if (options.styles ?? !unstyled) {
         nuxt.options.css.push(self.file('./styles.css'))
