@@ -67,7 +67,7 @@ describe('one source of the kit', () => {
 describe('functions in the options', () => {
   it('are refused in nuxt.config with the path of the field, before the client is built', async () => {
     await expect(ready('basic', { pt: { button: { root: () => ({ class: 'x' }) } } })).rejects.toThrow('momoUI.pt.button.root is a function. nuxt.config runs only while the app is built, so move it to momo.config.ts')
-    await expect(ready('basic', { defaults: { Calendar: { min: new Date() } } })).rejects.toThrow('momoUI.defaults.Calendar.min is an instance of Date')
+    await expect(ready('basic', { defaults: { Card: { as: new Date() } } })).rejects.toThrow('momoUI.defaults.Card.as is an instance of Date')
   })
 
   it('come from momo.config.ts by an import', async () => {
