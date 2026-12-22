@@ -36,6 +36,13 @@ describe('momo-nuxt', async () => {
     expect(system).toMatch(/<html[^>]*dir="rtl"/)
   })
 
+  it('changes the scheme without the transitions of single components, and gives the fade of the page to the app', async () => {
+    const options = useTestContext().nuxt!.vfs['#build/color-mode-options.mjs']
+
+    expect(options).toMatch(/disableTransition = true/)
+    expect(await $fetch<string>('/')).toContain('<p id="fade">function</p>')
+  })
+
   it('brings the bare kit: charts and the phone come with their own modules', () => {
     const declarations = readFileSync(join(useTestContext().nuxt!.options.buildDir, 'components.d.ts'), 'utf8')
 

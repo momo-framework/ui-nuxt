@@ -34,7 +34,7 @@
 - `dir: 'rtl'` puts the direction on `<html>`; `useTheme` and `momoTokens` are auto-imported, and `useTheme()` starts from the theme the stylesheet already has
 - Components of `@momo-framework/ui` auto-imported with a prefix, `M` by default: `<MButton>`, `<MDataTable>`
 - `useToast`, `useConfirm`, `useField` and `useShell` auto-imported
-- Installs `@nuxtjs/color-mode` with the scheme in the `momo-theme` cookie and `data-theme` on `<html>` set by its script in `<head>` before the first frame, so a dark page never flashes white; `useColorMode()` and `ThemeSwitcher` share the choice. `colorMode: false` leaves it out
+- Installs `@nuxtjs/color-mode` with the scheme in the `momo-theme` cookie and `data-theme` on `<html>` set by its script in `<head>` before the first frame, so a dark page never flashes white; `useColorMode()` and `ThemeSwitcher` share the choice. CSS transitions are off while the scheme changes, and `withViewTransition`, auto-imported too, fades the whole page at once. `colorMode: false` leaves it out
 - Installs `@nuxtjs/i18n` (`no_prefix`, the language in the `momo-locale` cookie) and registers the words of the kit under `momo` for the languages of the app; `LocaleSwitcher` switches the locale of i18n. `i18n: false` leaves it out
 - Messages of the app go into `i18n/i18n.config.ts`; `@nuxtjs/i18n` reads that file only for a layer whose `nuxt.config` has an `i18n` key, so an app that leaves the options to this module adds `i18n: { vueI18n: 'i18n.config.ts' }`
 - `unstyled: true` leaves out the styles of the kit; `pt` is passed as code, so functions of the state work in `nuxt.config`
@@ -78,7 +78,7 @@ const toast = useToast()
 </script>
 
 <template>
-  <MButton variant="ghost" @click="colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'">Theme</MButton>
+  <MButton variant="ghost" @click="withViewTransition(() => { colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark' })">Theme</MButton>
   <MButton @click="toast.success('Saved')">Save</MButton>
   <MToastViewport />
 </template>

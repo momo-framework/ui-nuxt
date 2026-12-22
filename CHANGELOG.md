@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `withViewTransition` of the kit is auto-imported: `withViewTransition(() => { colorMode.preference = 'dark' })` fades the page to the new scheme in one step, and changes at once with `prefers-reduced-motion`.
+
+### Fixed
+
+- `@nuxtjs/color-mode` runs with `disableTransition: true`, so buttons, fields and tables no longer repaint each at its own pace when the scheme changes.
+
 ## [0.11.1] - 2026-12-10
 
 ### Changed

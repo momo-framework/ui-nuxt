@@ -34,7 +34,7 @@
 - `dir: 'rtl'`-ը ուղղությունը դնում է `<html>`-ի վրա․ `useTheme`-ը և `momoTokens`-ը ներմուծվում են ինքնաշխատ, `useTheme()`-ը սկսում է CSS-ում արդեն եղած թեմայից
 - `@momo-framework/ui`-ի կոմպոնենտները ավտոիմպորտով՝ նախածանցով, լռելյայն `M`․ `<MButton>`, `<MDataTable>`
 - `useToast`, `useConfirm`, `useField` և `useShell` ավտոիմպորտով
-- Տեղադրում է `@nuxtjs/color-mode`-ը. սխեման `momo-theme` cookie-ում է, `data-theme`-ը `<html>`-ի վրա դնում է նրա սկրիպտը `<head>`-ում առաջին կադրից առաջ, ուստի մուգ էջը չի թարթում սպիտակով. `useColorMode()`-ը և `ThemeSwitcher`-ը կիսում են նույն ընտրությունը. `colorMode: false`-ն անջատում է
+- Տեղադրում է `@nuxtjs/color-mode`-ը. սխեման `momo-theme` cookie-ում է, `data-theme`-ը `<html>`-ի վրա դնում է նրա սկրիպտը `<head>`-ում առաջին կադրից առաջ, ուստի մուգ էջը չի թարթում սպիտակով. `useColorMode()`-ը և `ThemeSwitcher`-ը կիսում են նույն ընտրությունը. սխեման փոխվելիս CSS անցումներն անջատված են, իսկ `withViewTransition`-ը, նույնպես ավտոիմպորտով, սահուն փոխում է ամբողջ էջը միանգամից. `colorMode: false`-ն անջատում է
 - Տեղադրում է `@nuxtjs/i18n`-ը (`no_prefix`, լեզուն `momo-locale` cookie-ում) և գրանցում է կիտի բառերը `momo`-ի տակ հավելվածի լեզուների համար. `LocaleSwitcher`-ը փոխում է i18n-ի լեզուն. `i18n: false`-ն անջատում է
 - Հավելվածի հաղորդագրությունները դրվում են `i18n/i18n.config.ts`-ում․ `@nuxtjs/i18n`-ը այդ ֆայլը կարդում է միայն այն շերտի համար, որի `nuxt.config`-ում կա `i18n` բանալի, ուստի հավելվածը, որը կարգավորումները թողնում է այս մոդուլին, ավելացնում է `i18n: { vueI18n: 'i18n.config.ts' }`
 - `unstyled: true`-ն չի միացնում կիտի ոճերը․ `pt`-ն փոխանցվում է կոդով, ուստի վիճակից կախված ֆունկցիաներն աշխատում են `nuxt.config`-ում
@@ -78,7 +78,7 @@ const toast = useToast()
 </script>
 
 <template>
-  <MButton variant="ghost" @click="colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'">Theme</MButton>
+  <MButton variant="ghost" @click="withViewTransition(() => { colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark' })">Theme</MButton>
   <MButton @click="toast.success('Saved')">Save</MButton>
   <MToastViewport />
 </template>

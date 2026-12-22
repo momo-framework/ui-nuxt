@@ -109,6 +109,7 @@ export default defineNuxtModule<ModuleOptions>({
           classSuffix: '',
           storage: 'cookie',
           storageKey: options.colorMode.storageKey,
+          disableTransition: true,
         },
       }
     }
@@ -224,6 +225,7 @@ export default defineNuxtModule<ModuleOptions>({
       { name: 'useField', from: entry },
       { name: 'useShell', from: entry },
       { name: 'useTheme', from: entry },
+      { name: 'withViewTransition', from: entry },
       { name: 'tokens', as: 'momoTokens', from: entry },
       ...(motion === false ? [] : MOTION_IMPORTS.map(name => ({ name, from: entry }))),
     ])

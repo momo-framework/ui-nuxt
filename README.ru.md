@@ -34,7 +34,7 @@
 - `dir: 'rtl'` ставит направление на `<html>`; `useTheme` и `momoTokens` импортируются сами, `useTheme()` стартует с темы, которая уже есть в CSS
 - Компоненты `@momo-framework/ui` автоимпортом с префиксом, по умолчанию `M`: `<MButton>`, `<MDataTable>`
 - `useToast`, `useConfirm`, `useField` и `useShell` автоимпортом
-- Ставит `@nuxtjs/color-mode`: схема в куке `momo-theme`, `data-theme` на `<html>` ставит его скрипт в `<head>` до первого кадра, поэтому тёмная страница не мигает белым; `useColorMode()` и `ThemeSwitcher` делят один выбор. `colorMode: false` отключает
+- Ставит `@nuxtjs/color-mode`: схема в куке `momo-theme`, `data-theme` на `<html>` ставит его скрипт в `<head>` до первого кадра, поэтому тёмная страница не мигает белым; `useColorMode()` и `ThemeSwitcher` делят один выбор. Пока схема меняется, CSS-переходы выключены, а `withViewTransition`, тоже автоимпортом, плавно меняет всю страницу сразу. `colorMode: false` отключает
 - Ставит `@nuxtjs/i18n` (`no_prefix`, язык в куке `momo-locale`) и регистрирует слова кита под `momo` для языков приложения; `LocaleSwitcher` переключает язык i18n. `i18n: false` отключает
 - Сообщения приложения лежат в `i18n/i18n.config.ts`; `@nuxtjs/i18n` читает этот файл только у слоя, в `nuxt.config` которого есть ключ `i18n`, поэтому приложение, которое оставляет настройки этому модулю, добавляет `i18n: { vueI18n: 'i18n.config.ts' }`
 - `unstyled: true` не подключает стили кита; `pt` передаётся кодом, так что функции от состояния работают в `nuxt.config`
@@ -78,7 +78,7 @@ const toast = useToast()
 </script>
 
 <template>
-  <MButton variant="ghost" @click="colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'">Theme</MButton>
+  <MButton variant="ghost" @click="withViewTransition(() => { colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark' })">Theme</MButton>
   <MButton @click="toast.success('Saved')">Save</MButton>
   <MToastViewport />
 </template>
