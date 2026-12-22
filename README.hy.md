@@ -30,16 +30,21 @@
 
 - `preset`-ն ընդունում է անուն (`material` լռելյայն, `aura`, `lara`, `nora`, `fluent`, `carbon`, `ant`, `cupertino`, `primer`, `geist`, `polaris`, `spectrum`, `lightning`, `clarity`, `fiori`, `bootstrap`, `mantine`, `chakra`, `soft`, `paper`, `brutal`, `terminal`, `classic`) կամ պրեսեթի օբյեկտ `definePreset()`-ից․ դրա թոքենները մեկ անգամ հավաքվում են ոճերի աղյուսակում, ուստի առաջին նկարումն արդեն ճիշտ գույներով է՝ առանց JavaScript-ի
 - `theme`-ը պրեսեթի վրա սահմանում է primary, surface, խտություն, ripple և լցված դաշտեր․ `theme: { primary: 'teal', surface: 'stone', density: 'compact' }`
-- `fonts: true`-ն միացնում է պրեսեթի տեղադրված `@fontsource` ֆայլերը և նախազգուշացման մեջ անվանում բացակայողները
+- `fonts: true`-ն՝ լռելյայն արժեքը, միացնում է պրեսեթի տեղադրված `@fontsource` ֆայլերը․ նախազգուշացումն անվանում է ամեն բացակայող ֆայլը և տեղադրվելիք փաթեթները։ `fonts: false`-ը ոչ մեկը չի միացնում
 - `dir: 'rtl'`-ը ուղղությունը դնում է `<html>`-ի վրա․ `useTheme`-ը և `momoTokens`-ը ներմուծվում են ինքնաշխատ, `useTheme()`-ը սկսում է CSS-ում արդեն եղած թեմայից
-- `@momo-framework/ui`-ի կոմպոնենտները ավտոիմպորտով՝ նախածանցով, լռելյայն `M`․ `<MButton>`, `<MDataTable>`
+- `@momo-framework/ui`-ի կոմպոնենտները ավտոիմպորտով՝ նախածանցով, լռելյայն `M`․ `<MButton>`, `<MDataTable>`։ Ցանկը գալիս է `@momo-framework/ui/catalog`-ից, ամեն կոմպոնենտ ներմուծվում է իր ֆայլից
+- `conversation: false`-ը հանում է չատի չորս կոմպոնենտները և դրանց ոճերը
 - `useToast`, `useConfirm`, `useField` և `useShell` ավտոիմպորտով
-- Տեղադրում է `@nuxtjs/color-mode`-ը. սխեման `momo-theme` cookie-ում է, `data-theme`-ը `<html>`-ի վրա դնում է նրա սկրիպտը `<head>`-ում առաջին կադրից առաջ, ուստի մուգ էջը չի թարթում սպիտակով. `useColorMode()`-ը և `ThemeSwitcher`-ը կիսում են նույն ընտրությունը. `colorMode: false`-ն անջատում է
-- Տեղադրում է `@nuxtjs/i18n`-ը (`no_prefix`, լեզուն `momo-locale` cookie-ում) և գրանցում է կիտի բառերը `momo`-ի տակ հավելվածի լեզուների համար. `LocaleSwitcher`-ը փոխում է i18n-ի լեզուն. `i18n: false`-ն անջատում է
+- Տեղադրում է `@nuxtjs/color-mode`-ը. սխեման `momo-theme` cookie-ում է, `data-theme`-ը `<html>`-ի վրա դնում է նրա սկրիպտը `<head>`-ում առաջին կադրից առաջ, ուստի մուգ էջը չի թարթում սպիտակով. `useColorMode()`-ը և `ThemeSwitcher`-ը կիսում են նույն ընտրությունը. սխեման փոխվելիս CSS անցումներն անջատված են, իսկ `withViewTransition`-ը, նույնպես ավտոիմպորտով, սահուն փոխում է ամբողջ էջը միանգամից. `colorMode: false`-ն անջատում է
+- Տեղադրում է `@nuxtjs/i18n`-ը (`no_prefix`, լեզուն `momo-locale` cookie-ում) և գրանցում է կիտի բառերը `momo`-ի տակ հավելվածի լեզուների համար. `LocaleSwitcher`-ը փոխում է i18n-ի լեզուն. `ru-RU`-ն ստանում է `ru`-ի բառերը. `<html>`-ի `lang`-ը և `dir`-ը հետևում են լեզվին սերվերային HTML-ում և փոխելուց հետո. `i18n: false`-ն անջատում է
 - Հավելվածի հաղորդագրությունները դրվում են `i18n/i18n.config.ts`-ում․ `@nuxtjs/i18n`-ը այդ ֆայլը կարդում է միայն այն շերտի համար, որի `nuxt.config`-ում կա `i18n` բանալի, ուստի հավելվածը, որը կարգավորումները թողնում է այս մոդուլին, ավելացնում է `i18n: { vueI18n: 'i18n.config.ts' }`
-- `unstyled: true`-ն չի միացնում կիտի ոճերը․ `pt`-ն փոխանցվում է կոդով, ուստի վիճակից կախված ֆունկցիաներն աշխատում են `nuxt.config`-ում
-- `motion`-ը միացնում է կիտի անիմացիաները GSAP-ով. էջի և լեյաութի անցում ամեն երթուղու համար, որը չի տվել իրենը (`motion: { page: 'fade-up', layout: 'fade' }`), օվերլեյների պրեսեթներ (`overlays: { dialog: 'zoom-in' }`), սահուն սքրոլ (`smooth: true`), `speed` և `reducedMotion`. `useGsap`, `useMotion`, `useSmoothScroll`, `motionTransition`, `pageTransition`, `defineMotionPreset`, `motionEnter` և `motionLeave` ավտոիմպորտով են, `v-reveal`, `v-parallax` և `v-magnetic` գրանցված են. `motion: false`-ն անջատում է կիտի շարժումը. օվերլեյներն ու կոմպոնենտների մասերը հայտնվում և թաքնվում են միանգամից
-- Մոդուլի հետ գալիս է միայն մերկ կիտը։ Ոչ պարտադիր մասերը բերում են իրենց Nuxt մոդուլները՝ գծապատկերներ `@momo-framework/charts/nuxt`, հեռախոսի դաշտ `@momo-framework/phone/nuxt`, պատկերներ `@momo-framework/media/nuxt`, քարտեզներ `@momo-framework/maps/nuxt`, QR կոդ `@momo-framework/qrcode/nuxt`
+- `unstyled: true`-ն չի միացնում կիտի ոճերը
+- `momo.config.ts`-ը `app.vue`-ի կողքին պահում է այն, ինչ `nuxt.config`-ը չի կարող փոխանցել բրաուզերին․ ֆունկցիաներ `pt`-ում, ֆունկցիաներով կամ ամսաթվերով `defaults`, սեփական շարժման պրեսեթներ։ `nuxt.config`-ի `momoUI`-ում ֆունկցիան կանգնեցնում է կառուցումը և անվանում դաշտի ուղին
+- `motion`-ը միացնում է կիտի շարժումը. էջի և լեյաութի անցում ամեն երթուղու համար, որը չի տվել իրենը (`motion: { page: 'fade-up', layout: 'fade' }`), օվերլեյների պրեսեթներ (`overlays: { dialog: 'zoom-in' }`), `speed` և `reducedMotion`. `useMotion`, `motionTransition`, `pageTransition`, `defineMotionPreset`, `motionEnter` և `motionLeave` ավտոիմպորտով են
+- GSAP-ը և Lenis-ը պարտադիր չեն։ Երբ հավելվածում կա `gsap`, `useGsap`-ն ավտոիմպորտով է, իսկ `v-reveal`, `v-parallax` և `v-magnetic` գրանցված են․ երբ կա `lenis`, `useSmoothScroll`-ն ավտոիմպորտով է և աշխատում է `motion: { smooth: true }`
+- `motion: false`-ը չի գրանցում շարժման կոմպոնենտներ, երթուղիների middleware և շարժիչ. օվերլեյներն ու կոմպոնենտների մասերը հայտնվում և թաքնվում են միանգամից
+- Մոդուլի հետ գալիս է միայն մերկ կիտը։ Ոչ պարտադիր մասերը բերում են իրենց Nuxt մոդուլները՝ գծապատկերներ `@momo-framework/charts/nuxt`, հեռախոսի դաշտ `@momo-framework/phone/nuxt`, պատկերներ `@momo-framework/media/nuxt`, քարտեզներ `@momo-framework/maps/nuxt`, QR կոդ `@momo-framework/qrcode/nuxt`, Markdown `@momo-framework/markdown/nuxt`։ Այդպիսի մոդուլի `styles`-ը միացնում կամ հանում է իր CSS-ը՝ անկախ `unstyled`-ից
+- `@momo-framework/nuxt/extension`-ի `defineExtension`-ը այդպիսի մոդուլ է կազմում անունից, կոմպոնենտների և ներմուծումների ցանկից
 - `defaults`-ը տալիս է կոմպոնենտների props-ները ամբողջ հավելվածում. `defaults: { Button: { variant: 'outline' }, Input: { size: 'sm' } }`. prop-ը և մոտակա `<MDefaults>`-ը միևնույնն է ավելի կարևոր են
 - Կիտի reset-ը և `momo.reset, momo.tokens, momo.components, momo.preset` շերտերի կարգը հավելվածի CSS-ում առաջինն են. `reset: false`-ը սերվերային HTML-ում `<html>`-ի վրա դնում է `data-m-reset="off"`
 
@@ -53,7 +58,11 @@
 pnpm add @momo-framework/nuxt
 ```
 
-Մոդուլն ինքն է բերում `@momo-framework/ui`-ն և `@momo-framework/themes`-ը մեկ տարբերակով․ հավելվածը ներմուծում է `@momo-framework/ui`-ից և `@momo-framework/themes`-ից մոդուլի գրանցած alias-ներով և ուրիշ ոչինչ չի տեղադրում։
+Մոդուլն ինքն է բերում `@momo-framework/ui`-ն, `@momo-framework/themes`-ը և `@momo-framework/motion`-ը մեկ տարբերակով․ հավելվածը դրանցից ներմուծում է մոդուլի գրանցած alias-ներով։ Alias ունեն նաև մուտքի կետերը, օրինակ `@momo-framework/ui/dates`։ GSAP-ը և Lenis-ը տեղադրում է այն հավելվածը, որին դրանք պետք են․
+
+```bash
+pnpm add gsap lenis
+```
 
 ```ts
 import { carbon, definePreset } from '@momo-framework/themes'
@@ -71,6 +80,16 @@ export default defineNuxtConfig({
 })
 ```
 
+Ֆունկցիաները դրվում են `momo.config.ts`-ում․
+
+```ts
+import type { MomoConfig } from '@momo-framework/nuxt'
+
+export default {
+  pt: { button: { root: ({ props }) => ({ 'data-tone': props.tone }) } },
+} satisfies MomoConfig
+```
+
 ```vue
 <script setup lang="ts">
 const colorMode = useColorMode()
@@ -78,7 +97,7 @@ const toast = useToast()
 </script>
 
 <template>
-  <MButton variant="ghost" @click="colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'">Theme</MButton>
+  <MButton variant="ghost" @click="withViewTransition(() => { colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark' })">Theme</MButton>
   <MButton @click="toast.success('Saved')">Save</MButton>
   <MToastViewport />
 </template>
@@ -106,7 +125,7 @@ pnpm run build
 
 ## Կարգավիճակ
 
-0.11, աջակցվում է։ Կարգավորումներ՝ `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `pt`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`։ Պահանջվում է Nuxt 4.1։
+0.12, աջակցվում է։ Կարգավորումներ՝ `preset`, `theme`, `fonts`, `dir`, `css`, `prefix`, `unstyled`, `conversation`, `pt`, `ptOptions`, `i18n`, `colorMode`, `reset`, `defaults`, `motion`, `icons`, `timeZone`։ Պահանջվում է Nuxt 4.1։
 
 ## Լիցենզիա
 

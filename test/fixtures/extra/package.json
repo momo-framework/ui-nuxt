@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "name": "@momo-framework/extra",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  }
+}
